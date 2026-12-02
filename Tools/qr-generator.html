@@ -70,7 +70,9 @@
       main { width: 100%; border: 0; box-shadow: none }
       form, .no-print, #status, h1, main > p { display: none !important }
       .preview { border: 0; min-height: 0 }
+      #printTitle { display: block !important; text-align: center }
     }
+    #printTitle { display: none }
   </style>
 </head>
 <body>
@@ -154,15 +156,15 @@
 
     <section data-panel="vcard" hidden>
       <div class="grid">
-        <div><label for="firstName">First name</label><input id="firstName"></div>
-        <div><label for="lastName">Last name</label><input id="lastName"></div>
+        <div><label for="firstName">First name</label><input id="firstName" placeholder="eg : John"></div>
+        <div><label for="lastName">Last name</label><input id="lastName" placeholder="eg : Doe"></div>
       </div>
       <label for="contactPhone">Phone (optional)</label>
-      <input id="contactPhone" type="tel">
+      <input id="contactPhone" type="tel" placeholder="+1 555 123 4567">
       <label for="contactEmail">Email (optional)</label>
-      <input id="contactEmail" type="email">
+      <input id="contactEmail" type="email" placeholder="name@example.com">
       <label for="organization">Organization (optional)</label>
-      <input id="organization">
+      <input id="organization" placeholder="Company/Organization Name">
       <label for="website">Website (optional)</label>
       <input id="website" placeholder="example.com">
     </section>
@@ -259,9 +261,10 @@
     <p id="checkResult" class="small" role="status" aria-live="polite"></p>
   </form>
 
-  <div class="preview" aria-label="QR code preview">
+  <h2 id="printTitle">QR Code</h2>
+  <div class="preview" role="img" aria-label="Generated QR code preview">
     <div class="qr-wrap">
-      <canvas id="canvas" width="512" height="512"></canvas>
+      <canvas id="canvas" width="512" height="512" role="img" aria-label="QR code not generated yet"></canvas>
       <div id="captionPreview"></div>
     </div>
   </div>
@@ -275,20 +278,6 @@
     <input id="csvFile" type="file" accept=".csv,text/csv">
     <div class="buttons">
       <button id="bulkButton" type="button">Create ZIP</button>
-    </div>
-  </section>
-
-  <section class="no-print">
-    <h2>Brand presets</h2>
-    <p class="small">Presets save your colors, style, caption, and logo in this browser.</p>
-    <div class="grid">
-      <div><label for="presetName">Preset name</label><input id="presetName" placeholder="My brand"></div>
-      <div><label for="presetSelect">Saved presets</label><select id="presetSelect"><option value="">Choose a preset</option></select></div>
-    </div>
-    <div class="buttons">
-      <button id="savePreset" type="button">Save current settings</button>
-      <button id="loadPreset" type="button">Load selected</button>
-      <button id="deletePreset" type="button">Delete selected</button>
     </div>
   </section>
 
@@ -317,11 +306,27 @@
 const $ = id => document.getElementById(id);
 const form = $("form"), canvas = $("canvas"), ctx = canvas.getContext("2d");
 const status = $("status"), typeSelect = $("type");
-let currentText = "", currentFilename = "qrcode", logoImage = null, currentQR = null;
+let currentText = "", currentFilename = "qrcode", logoImage = null;
+let currentQR = null, isGeneratingBulk = false;
 
 function setStatus(message, kind = "") {
   status.textContent = message;
   status.className = kind;
+}
+
+function setExportButtonsEnabled(enabled) {
+  ["png", "jpg", "svg", "pdf", "copy", "share"]
+    .forEach(id => $(id).disabled = !enabled);
+}
+
+function checkLibraries() {
+  const missing = [];
+  if (typeof qrcode !== "function") missing.push("QR code");
+  if (typeof JSZip !== "function") missing.push("ZIP");
+  if (!window.jspdf?.jsPDF) missing.push("PDF");
+  if (missing.length) {
+    setStatus(`Some libraries could not load (${missing.join(", ")}). Check your connection or CDN access.`, "error");
+  }
 }
 
 function normalizeURL(value) {
@@ -346,7 +351,7 @@ function escapeWifi(value) {
 }
 
 function escapeVCard(value) {
-  return String(value).replace(/\\/g, "\\\\").replace(/\n/g, "\\n")
+  return String(value).replace(/\\/g, "\\\\").replace(/\r?\n/g, "\\n")
     .replace(/([,;])/g, "\\$1");
 }
 
@@ -409,7 +414,7 @@ function getContent() {
         $("contactPhone").value ? `TEL:${escapeVCard($("contactPhone").value)}` : "",
         $("contactEmail").value ? `EMAIL:${escapeVCard($("contactEmail").value)}` : "",
         $("organization").value ? `ORG:${escapeVCard($("organization").value)}` : "",
-        website ? `URL:${website}` : "",
+        website ? `URL:${escapeVCard(website)}` : "",
         "END:VCARD"
       ].filter(Boolean).join("\r\n");
     }
@@ -432,9 +437,9 @@ function getContent() {
       const startDate = new Date(start), endDate = new Date(end);
       if (Number.isNaN(+startDate) || Number.isNaN(+endDate) || endDate <= startDate)
         throw Error("The event end must be after its start.");
-      const stamp = date => date.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
-      const esc = value => String(value).replace(/\\/g, "\\\\").replace(/\n/g, "\\n")
-        .replace(/([,;])/g, "\\$1");
+      const stamp = date => date.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "Z");
+      const esc = value => String(value).replace(/\\/g, "\\\\")
+        .replace(/\r?\n/g, "\\n").replace(/([,;])/g, "\\$1");
       return [
         "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//QR Generator//EN",
         "BEGIN:VEVENT", `DTSTART:${stamp(startDate)}`, `DTEND:${stamp(endDate)}`,
@@ -464,22 +469,67 @@ function contrastRatio(hex1, hex2) {
   return (Math.max(a, b) + .05) / (Math.min(a, b) + .05);
 }
 
-function drawModule(x, y, scale, style) {
-  if (style === "square") ctx.fillRect(x, y, scale, scale);
-  else if (style === "dots") {
-    ctx.beginPath();
-    ctx.arc(x + scale / 2, y + scale / 2, Math.max(1, scale * .39), 0, Math.PI * 2);
-    ctx.fill();
+function drawModule(context, x, y, scale, style) {
+  if (style === "square") {
+    context.fillRect(x, y, scale, scale);
+  } else if (style === "dots") {
+    context.beginPath();
+    context.arc(x + scale / 2, y + scale / 2, Math.max(1, scale * .39), 0, Math.PI * 2);
+    context.fill();
   } else {
     const r = Math.max(1, scale * .25);
-    ctx.beginPath();
-    ctx.roundRect(x, y, scale, scale, r);
-    ctx.fill();
+    context.beginPath();
+    if (typeof context.roundRect === "function") {
+      context.roundRect(x, y, scale, scale, r);
+    } else {
+      context.rect(x, y, scale, scale);
+    }
+    context.fill();
   }
 }
 
+function renderQRToContext(context, qr, options = {}) {
+  const {
+    dark = $("dark").value,
+    light = $("light").value,
+    outputSize = Number($("size").value),
+    style = $("style").value,
+    transparent = $("transparent").checked,
+    logo = logoImage
+  } = options;
+
+  const count = qr.getModuleCount(), quiet = 4, total = count + quiet * 2;
+  const scale = Math.max(1, Math.floor(outputSize / total));
+  const size = total * scale;
+
+  context.clearRect(0, 0, size, size);
+  if (!transparent) {
+    context.fillStyle = light;
+    context.fillRect(0, 0, size, size);
+  }
+  context.fillStyle = dark;
+
+  for (let y = 0; y < count; y++) {
+    for (let x = 0; x < count; x++) {
+      if (qr.isDark(y, x))
+        drawModule(context, (x + quiet) * scale, (y + quiet) * scale, scale, style);
+    }
+  }
+
+  if (logo) {
+    const logoSize = Math.floor(size * .14);
+    const x = Math.floor((size - logoSize) / 2);
+    const y = Math.floor((size - logoSize) / 2);
+    const padding = Math.max(8, Math.round(size * .012));
+    context.fillStyle = transparent ? "#ffffff" : light;
+    context.fillRect(x - padding, y - padding, logoSize + padding * 2, logoSize + padding * 2);
+    context.drawImage(logo, x, y, logoSize, logoSize);
+  }
+  return { size, quiet, scale };
+}
+
 function draw(text, correction = $("ecc").value, dark = $("dark").value,
-               light = $("light").value, outputSize = Number($("size").value)) {
+              light = $("light").value, outputSize = Number($("size").value)) {
   if (typeof qrcode !== "function")
     throw Error("QR library unavailable. Check your internet connection.");
 
@@ -490,52 +540,38 @@ function draw(text, correction = $("ecc").value, dark = $("dark").value,
   const count = qr.getModuleCount(), quiet = 4, total = count + quiet * 2;
   const scale = Math.max(1, Math.floor(outputSize / total));
   const size = total * scale;
+
   canvas.width = canvas.height = size;
-  ctx.clearRect(0, 0, size, size);
-
-  if (!$("transparent").checked) {
-    ctx.fillStyle = light;
-    ctx.fillRect(0, 0, size, size);
-  }
-  ctx.fillStyle = dark;
-
-  const style = $("style").value;
-  for (let y = 0; y < count; y++) {
-    for (let x = 0; x < count; x++) {
-      if (qr.isDark(y, x))
-        drawModule((x + quiet) * scale, (y + quiet) * scale, scale, style);
-    }
-  }
-
-  if (logoImage) {
-    const logoSize = Math.floor(size * .18);
-    const x = Math.floor((size - logoSize) / 2);
-    const y = Math.floor((size - logoSize) / 2);
-    ctx.fillStyle = light;
-    ctx.fillRect(x - 5, y - 5, logoSize + 10, logoSize + 10);
-    ctx.drawImage(logoImage, x, y, logoSize, logoSize);
-  }
+  renderQRToContext(ctx, qr, {
+    dark, light, outputSize, style: $("style").value,
+    transparent: $("transparent").checked, logo: logoImage
+  });
 
   currentText = text;
   currentQR = qr;
+  $("canvas").setAttribute("aria-label", `Generated QR code preview, ${count} modules per side`);
   $("captionPreview").textContent = $("caption").value.trim();
-  ["png", "jpg", "svg", "pdf", "copy", "share"].forEach(id => $(id).disabled = false);
-
-  if (logoImage && $("ecc").value !== "H") {
-    $("checkResult").textContent = "Logo detected: High error correction is recommended. Test the printed QR code before use.";
-  }
+  $("printTitle").textContent = $("caption").value.trim() || "QR Code";
+  setExportButtonsEnabled(true);
   checkScannability();
   return qr;
 }
 
 function checkScannability() {
-  const ratio = contrastRatio($("dark").value, $("light").value);
+  const effectiveBackground = $("transparent").checked ? "#ffffff" : $("light").value;
+  const ratio = contrastRatio($("dark").value, effectiveBackground);
   const messages = [];
-  if (ratio < 4.5) messages.push(`Low color contrast (${ratio.toFixed(1)}:1). Use a dark QR color on a light background.`);
-  else messages.push(`Color contrast looks good (${ratio.toFixed(1)}:1).`);
-  if ($("style").value !== "square") messages.push("Non-square styling can reduce scan reliability; test with multiple devices.");
-  if (logoImage) messages.push("A logo can obscure data. Keep it small and test the code.");
-  if (currentText.length > 500) messages.push("This QR contains a lot of data and may be dense; a short URL is more reliable.");
+  messages.push(
+    ratio < 3
+      ? `Very low QR foreground/background contrast (${ratio.toFixed(1)}:1). Use a dark foreground and light background. This is a rough guide, not a scan guarantee.`
+      : `Foreground/background contrast is ${ratio.toFixed(1)}:1. This is a rough guide, not a scan guarantee.`
+  );
+  if ($("style").value !== "square")
+    messages.push("Non-square styling can reduce scan reliability; test with multiple devices.");
+  if (logoImage)
+    messages.push("A logo can obscure data. Keep it small and test the code.");
+  if (currentText.length > 500)
+    messages.push("This QR contains a lot of data and may be dense; a short URL is more reliable.");
   $("checkResult").textContent = messages.join(" ");
 }
 
@@ -562,13 +598,106 @@ function download(blob, filename) {
 }
 
 function canvasBlob(type, quality) {
-  return new Promise(resolve => canvas.toBlob(resolve, type, quality));
+  return new Promise((resolve, reject) => {
+    try {
+      canvas.toBlob(blob => blob ? resolve(blob) : reject(Error("Could not create image export.")), type, quality);
+    } catch (error) {
+      reject(error);
+    }
+  });
 }
 
-function svgString(qr, dark = $("dark").value, light = $("light").value) {
-  const svg = qr.createSvgTag(4, 0);
-  return svg.replace(/<path /, `<path fill="${dark}" `)
-    .replace(/<svg /, `<svg style="background:${$("transparent").checked ? "transparent" : light}" `);
+function escapeXML(value) {
+  return String(value).replace(/[&<>"']/g, character => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&apos;"
+  })[character]);
+}
+
+function svgString(qr, dark = $("dark").value, light = $("light").value, options = {}) {
+  const {
+    style = $("style").value,
+    transparent = $("transparent").checked,
+    logo = logoImage,
+    outputSize = Number($("size").value)
+  } = options;
+
+  const count = qr.getModuleCount(), quiet = 4, total = count + quiet * 2;
+  const moduleSize = outputSize / total;
+  const width = total * moduleSize;
+  const parts = [
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${width}" width="${width}" height="${width}" role="img" aria-label="QR code">`
+  ];
+
+  if (!transparent)
+    parts.push(`<rect width="${width}" height="${width}" fill="${escapeXML(light)}"/>`);
+
+  parts.push(`<g fill="${escapeXML(dark)}">`);
+  for (let y = 0; y < count; y++) {
+    for (let x = 0; x < count; x++) {
+      if (!qr.isDark(y, x)) continue;
+      const xPos = (x + quiet) * moduleSize;
+      const yPos = (y + quiet) * moduleSize;
+      if (style === "dots") {
+        parts.push(`<circle cx="${xPos + moduleSize / 2}" cy="${yPos + moduleSize / 2}" r="${moduleSize * .39}"/>`);
+      } else if (style === "rounded") {
+        parts.push(`<rect x="${xPos}" y="${yPos}" width="${moduleSize}" height="${moduleSize}" rx="${moduleSize * .25}"/>`);
+      } else {
+        parts.push(`<rect x="${xPos}" y="${yPos}" width="${moduleSize}" height="${moduleSize}"/>`);
+      }
+    }
+  }
+  parts.push("</g>");
+
+  if (logo) {
+    const dataUrl = $("logoPreview").src;
+    const logoSize = width * .14;
+    const x = (width - logoSize) / 2;
+    const y = (width - logoSize) / 2;
+    const padding = Math.max(8, width * .012);
+    parts.push(`<rect x="${x - padding}" y="${y - padding}" width="${logoSize + padding * 2}" height="${logoSize + padding * 2}" fill="${transparent ? "#ffffff" : escapeXML(light)}"/>`);
+    if (dataUrl.startsWith("data:image/"))
+      parts.push(`<image href="${dataUrl}" x="${x}" y="${y}" width="${logoSize}" height="${logoSize}" preserveAspectRatio="xMidYMid meet"/>`);
+  }
+
+  parts.push("</svg>");
+  return parts.join("");
+}
+
+function parseCSV(text) {
+  const rows = [];
+  let row = [], field = "", quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const char = text[i];
+    if (quoted) {
+      if (char === '"' && text[i + 1] === '"') {
+        field += '"';
+        i++;
+      } else if (char === '"') {
+        quoted = false;
+      } else {
+        field += char;
+      }
+    } else if (char === '"' && field === "") {
+      quoted = true;
+    } else if (char === ",") {
+      row.push(field);
+      field = "";
+    } else if (char === "\n" || char === "\r") {
+      if (char === "\r" && text[i + 1] === "\n") i++;
+      row.push(field);
+      rows.push(row);
+      row = [];
+      field = "";
+    } else {
+      field += char;
+    }
+  }
+  if (quoted) throw Error("CSV contains an unclosed quoted field.");
+  if (field.length || row.length) {
+    row.push(field);
+    rows.push(row);
+  }
+  return rows;
 }
 
 function saveHistory(text, filename) {
@@ -578,12 +707,22 @@ function saveHistory(text, filename) {
       ...history.filter(item => item.text !== text)].slice(0, 8);
     localStorage.qrHistory = JSON.stringify(next);
     renderHistory();
-  } catch {}
+  } catch {
+    setStatus("QR generated, but recent codes could not be saved in this browser.", "error");
+  }
 }
 
 function renderHistory() {
   let items = [];
-  try { items = JSON.parse(localStorage.qrHistory || "[]"); } catch {}
+  try {
+    const stored = JSON.parse(localStorage.qrHistory || "[]");
+    items = Array.isArray(stored) ? stored.filter(item =>
+      item && typeof item.text === "string" && typeof item.filename === "string"
+    ) : [];
+  } catch {
+    setStatus("Recent codes are unavailable because browser storage could not be read.", "error");
+  }
+
   const list = $("history");
   list.replaceChildren();
   if (!items.length) {
@@ -602,116 +741,94 @@ function renderHistory() {
     restore.addEventListener("click", () => {
       try {
         $("filename").value = item.filename;
-        draw(item.text);
         currentFilename = item.filename;
-        setStatus("Restored recent QR code.", "valid");
+        draw(item.text);
+        setStatus("Restored recent QR code. Export buttons are ready.", "valid");
       } catch (error) { setStatus(error.message, "error"); }
     });
+
     const remove = document.createElement("button");
     remove.type = "button";
     remove.textContent = "Delete";
     remove.setAttribute("aria-label", `Delete ${item.filename} from recent codes`);
     remove.addEventListener("click", () => {
-      const history = JSON.parse(localStorage.qrHistory || "[]");
-      history.splice(index, 1);
-      localStorage.qrHistory = JSON.stringify(history);
-      renderHistory();
+      try {
+        const history = JSON.parse(localStorage.qrHistory || "[]");
+        history.splice(index, 1);
+        localStorage.qrHistory = JSON.stringify(history);
+        renderHistory();
+      } catch {
+        setStatus("Could not update recent codes in browser storage.", "error");
+      }
     });
     li.append(restore, remove);
     list.append(li);
   });
 }
 
-function getPresets() {
-  try { return JSON.parse(localStorage.qrPresets || "{}"); } catch { return {}; }
-}
-
-function renderPresets() {
-  const select = $("presetSelect");
-  const selected = select.value;
-  select.replaceChildren(new Option("Choose a preset", ""));
-  Object.keys(getPresets()).forEach(name => select.add(new Option(name, name)));
-  if (getPresets()[selected]) select.value = selected;
-}
-
-function presetData() {
-  return {
-    dark: $("dark").value, light: $("light").value,
-    style: $("style").value, ecc: $("ecc").value,
-    size: $("size").value, caption: $("caption").value,
-    transparent: $("transparent").checked,
-    logoData: $("logoPreview").src.startsWith("data:") ? $("logoPreview").src : ""
-  };
-}
-
-async function loadLogoData(data) {
-  if (!data) {
-    logoImage = null;
-    $("logoPreview").hidden = true;
-    $("removeLogo").hidden = true;
-    return;
-  }
-  const image = new Image();
-  await new Promise((resolve, reject) => {
-    image.onload = resolve;
-    image.onerror = () => reject(Error("Could not load preset logo."));
-    image.src = data;
-  });
-  logoImage = image;
-  $("logoPreview").src = data;
-  $("logoPreview").hidden = false;
-  $("removeLogo").hidden = false;
-}
-
-typeSelect.addEventListener("change", () => {
+function updatePanels() {
   document.querySelectorAll("[data-panel]").forEach(panel => {
-    panel.hidden = panel.dataset.panel !== typeSelect.value;
+    const active = panel.dataset.panel === typeSelect.value;
+    panel.hidden = !active;
+    panel.querySelectorAll("input, textarea, select, button").forEach(control => {
+      control.disabled = !active;
+    });
   });
-});
+}
+
+typeSelect.addEventListener("change", updatePanels);
 
 form.addEventListener("submit", event => {
   event.preventDefault();
   try {
     const text = getContent();
+    const filename = getFilename(text);
     draw(text);
-    currentFilename = getFilename(text);
+    currentFilename = filename;
     saveHistory(text, currentFilename);
-    setStatus("QR code generated successfully.", "valid");
+    if (status.className !== "error")
+      setStatus("QR code generated successfully.", "valid");
   } catch (error) {
     currentText = "";
-    ["png", "jpg", "svg", "pdf", "copy", "share"].forEach(id => $(id).disabled = true);
+    currentQR = null;
+    setExportButtonsEnabled(false);
+    $("canvas").setAttribute("aria-label", "QR code not generated");
+    $("checkResult").textContent = "";
     setStatus(error.message || "Could not generate QR code.", "error");
   }
 });
 
 $("png").addEventListener("click", async () => {
   if (!currentText) return;
-  const blob = await canvasBlob("image/png");
-  if (blob) download(blob, currentFilename + ".png");
+  try {
+    download(await canvasBlob("image/png"), currentFilename + ".png");
+  } catch (error) { setStatus(error.message, "error"); }
 });
 
 $("jpg").addEventListener("click", async () => {
   if (!currentText) return;
-  const oldTransparent = $("transparent").checked;
-  if (oldTransparent) {
-    $("transparent").checked = false;
-    draw(currentText);
-  }
-  const blob = await canvasBlob("image/jpeg", .95);
-  if (blob) download(blob, currentFilename + ".jpg");
-  if (oldTransparent) {
-    $("transparent").checked = true;
-    draw(currentText);
-  }
+  try {
+    const tempCanvas = document.createElement("canvas");
+    tempCanvas.width = canvas.width;
+    tempCanvas.height = canvas.height;
+    const tempContext = tempCanvas.getContext("2d");
+    tempContext.fillStyle = $("light").value;
+    tempContext.fillRect(0, 0, tempCanvas.width, tempCanvas.height);
+    tempContext.drawImage(canvas, 0, 0);
+    const blob = await new Promise((resolve, reject) => {
+      tempCanvas.toBlob(result => result ? resolve(result) : reject(Error("Could not create JPG export.")), "image/jpeg", .95);
+    });
+    download(blob, currentFilename + ".jpg");
+  } catch (error) { setStatus(error.message, "error"); }
 });
 
 $("svg").addEventListener("click", () => {
-  if (!currentText) return;
+  if (!currentQR || !currentText) return;
   try {
-    const qr = qrcode(0, $("ecc").value);
-    qr.addData(currentText);
-    qr.make();
-    download(new Blob([svgString(qr)], { type: "image/svg+xml" }), currentFilename + ".svg");
+    download(
+      new Blob([svgString(currentQR)], { type: "image/svg+xml;charset=utf-8" }),
+      currentFilename + ".svg"
+    );
   } catch (error) { setStatus(error.message, "error"); }
 });
 
@@ -721,13 +838,15 @@ $("pdf").addEventListener("click", async () => {
     setStatus("PDF library unavailable. Check your internet connection.", "error");
     return;
   }
-  const { jsPDF } = window.jspdf;
-  const pdf = new jsPDF({ unit: "mm", format: "a4" });
-  const data = canvas.toDataURL("image/png");
-  pdf.addImage(data, "PNG", 55, 35, 100, 100);
-  const caption = $("caption").value.trim();
-  if (caption) pdf.text(caption, 105, 145, { align: "center", maxWidth: 160 });
-  pdf.save(currentFilename + ".pdf");
+  try {
+    const { jsPDF } = window.jspdf;
+    const pdf = new jsPDF({ unit: "mm", format: "a4" });
+    const data = canvas.toDataURL("image/png");
+    pdf.addImage(data, "PNG", 55, 35, 100, 100);
+    const caption = $("caption").value.trim();
+    if (caption) pdf.text(caption, 105, 145, { align: "center", maxWidth: 160 });
+    pdf.save(currentFilename + ".pdf");
+  } catch (error) { setStatus(error.message || "Could not create PDF.", "error"); }
 });
 
 $("copy").addEventListener("click", async () => {
@@ -759,31 +878,55 @@ $("share").addEventListener("click", async () => {
 $("print").addEventListener("click", () => window.print());
 
 $("clearHistory").addEventListener("click", () => {
-  localStorage.removeItem("qrHistory");
-  renderHistory();
-  setStatus("Recent codes cleared.");
+  try {
+    localStorage.removeItem("qrHistory");
+    renderHistory();
+    setStatus("Recent codes cleared.");
+  } catch {
+    setStatus("Could not clear recent codes in browser storage.", "error");
+  }
 });
 
 $("logoFile").addEventListener("change", event => {
   const file = event.target.files[0];
   if (!file) return;
+
+  if (!["image/png", "image/jpeg", "image/webp"].includes(file.type)) {
+    setStatus("Choose a PNG, JPG, or WebP logo image.", "error");
+    event.target.value = "";
+    return;
+  }
   if (file.size > 2 * 1024 * 1024) {
     setStatus("Choose a logo smaller than 2 MB.", "error");
     event.target.value = "";
     return;
   }
+
   const reader = new FileReader();
+  reader.onerror = () => {
+    setStatus("Could not read that logo image.", "error");
+    event.target.value = "";
+  };
   reader.onload = () => {
     const image = new Image();
     image.onload = () => {
+      if (!image.naturalWidth || !image.naturalHeight ||
+          image.naturalWidth > 10000 || image.naturalHeight > 10000) {
+        setStatus("Choose a valid logo image no larger than 10,000 × 10,000 pixels.", "error");
+        event.target.value = "";
+        return;
+      }
       logoImage = image;
       $("logoPreview").src = reader.result;
       $("logoPreview").hidden = false;
       $("removeLogo").hidden = false;
       if (currentText) draw(currentText);
-      setStatus("Logo added. Use high error correction and test the QR code.", "valid");
+      setStatus("Logo added. High error correction is recommended; test the QR code.", "valid");
     };
-    image.onerror = () => setStatus("Could not read that logo image.", "error");
+    image.onerror = () => {
+      setStatus("Could not read that logo image.", "error");
+      event.target.value = "";
+    };
     image.src = reader.result;
   };
   reader.readAsDataURL(file);
@@ -800,98 +943,96 @@ $("removeLogo").addEventListener("click", () => {
 
 $("caption").addEventListener("input", () => {
   $("captionPreview").textContent = $("caption").value.trim();
+  $("printTitle").textContent = $("caption").value.trim() || "QR Code";
 });
 
 ["dark", "light", "style", "ecc", "size", "transparent"].forEach(id => {
   $(id).addEventListener("change", () => {
     if (currentText) {
-      try { draw(currentText); } catch (error) { setStatus(error.message, "error"); }
+      try { draw(currentText, $("ecc").value); }
+      catch (error) { setStatus(error.message, "error"); }
     } else checkScannability();
   });
 });
 
+function setBulkBusy(busy, message = "") {
+  isGeneratingBulk = busy;
+  $("bulkButton").disabled = busy;
+  $("bulkButton").textContent = busy ? "Creating ZIP…" : "Create ZIP";
+  if (message) setStatus(message, busy ? "" : "valid");
+}
+
 $("bulkButton").addEventListener("click", async () => {
+  if (isGeneratingBulk) return;
   if (typeof JSZip !== "function") {
     setStatus("ZIP library unavailable. Check your internet connection.", "error");
     return;
   }
-
-  let lines = $("bulk").value.split(/\r?\n/).map(line => line.trim()).filter(Boolean);
-  const csv = $("csvFile").files[0];
-  if (csv) {
-    const text = await csv.text();
-    lines = text.split(/\r?\n/).map(line => line.split(",")[0].trim()
-      .replace(/^["']|["']$/g, "")).filter(Boolean);
-  }
-  if (!lines.length) {
-    setStatus("Enter at least one URL or upload a CSV file.", "error");
+  if (typeof qrcode !== "function") {
+    setStatus("QR library unavailable. Check your internet connection.", "error");
     return;
   }
 
+  setBulkBusy(true, "Preparing bulk URL generation…");
   try {
-    const zip = new JSZip(), used = new Set();
-    for (let i = 0; i < lines.length; i++) {
-      const normalized = normalizeURL(lines[i]);
-      const qr = qrcode(0, $("ecc").value);
-      qr.addData(normalized);
-      qr.make();
-      let name = safeName(new URL(normalized).hostname.replace(/^www\./i, "")) || `qr-${i + 1}`;
-      if (used.has(name)) name = `${name}-${i + 1}`;
-      used.add(name);
-      zip.file(name + ".svg", svgString(qr));
+    let lines = $("bulk").value.split(/\r?\n/).map(line => line.trim()).filter(Boolean);
+    const csv = $("csvFile").files[0];
+
+    if (csv) {
+      const rows = parseCSV(await csv.text());
+      lines = rows.map((row, index) => {
+        const value = (row[0] || "").trim();
+        if (index === 0 && /^(url|website|link)$/i.test(value)) return "";
+        return value;
+      }).filter(Boolean);
     }
-    download(await zip.generateAsync({ type: "blob" }), "qr-codes.zip");
-    setStatus(`Created ${lines.length} QR code(s) in a ZIP file.`, "valid");
+
+    if (!lines.length) throw Error("Enter at least one URL or upload a CSV file.");
+
+    const zip = new JSZip(), used = new Set();
+    const errors = [];
+    for (let i = 0; i < lines.length; i++) {
+      try {
+        const normalized = normalizeURL(lines[i]);
+        const qr = qrcode(0, $("ecc").value);
+        qr.addData(normalized);
+        qr.make();
+
+        let name = safeName(new URL(normalized).hostname.replace(/^www\./i, "")) || `qr-${i + 1}`;
+        if (used.has(name)) name = `${name}-${i + 1}`;
+        used.add(name);
+        zip.file(name + ".svg", svgString(qr));
+      } catch (error) {
+        errors.push(`Row ${i + 1}: ${error.message}`);
+      }
+
+      if ((i + 1) % 10 === 0 || i + 1 === lines.length) {
+        setStatus(`Generating QR codes: ${i + 1} of ${lines.length}…`);
+        await new Promise(resolve => setTimeout(resolve, 0));
+      }
+    }
+
+    if (errors.length) {
+      throw Error(`Could not generate ${errors.length} row(s): ${errors.slice(0, 5).join(" | ")}${errors.length > 5 ? " | …" : ""}`);
+    }
+
+    setStatus("Packaging ZIP file…");
+    const blob = await zip.generateAsync(
+      { type: "blob" },
+      metadata => setStatus(`Packaging ZIP file: ${Math.round(metadata.percent)}%…`)
+    );
+    download(blob, "qr-codes.zip");
+    setBulkBusy(false, `Created ${lines.length} QR code(s) in a ZIP file.`);
   } catch (error) {
+    setBulkBusy(false);
     setStatus(error.message || "Bulk generation failed.", "error");
   }
 });
 
-$("savePreset").addEventListener("click", () => {
-  const name = $("presetName").value.trim();
-  if (!name) { setStatus("Enter a name for the preset.", "error"); return; }
-  try {
-    const presets = getPresets();
-    presets[name] = presetData();
-    localStorage.qrPresets = JSON.stringify(presets);
-    renderPresets();
-    $("presetSelect").value = name;
-    setStatus("Preset saved.", "valid");
-  } catch { setStatus("Could not save preset. The logo may be too large for browser storage.", "error"); }
-});
-
-$("loadPreset").addEventListener("click", async () => {
-  const preset = getPresets()[$("presetSelect").value];
-  if (!preset) { setStatus("Choose a saved preset.", "error"); return; }
-  $("dark").value = preset.dark;
-  $("light").value = preset.light;
-  $("style").value = preset.style;
-  $("ecc").value = preset.ecc;
-  $("size").value = preset.size;
-  $("caption").value = preset.caption || "";
-  $("captionPreview").textContent = preset.caption || "";
-  $("transparent").checked = !!preset.transparent;
-  try {
-    await loadLogoData(preset.logoData);
-    if (currentText) draw(currentText);
-    else checkScannability();
-    setStatus("Preset loaded.", "valid");
-  } catch (error) { setStatus(error.message, "error"); }
-});
-
-$("deletePreset").addEventListener("click", () => {
-  const name = $("presetSelect").value;
-  if (!name) { setStatus("Choose a preset to delete.", "error"); return; }
-  const presets = getPresets();
-  delete presets[name];
-  localStorage.qrPresets = JSON.stringify(presets);
-  renderPresets();
-  setStatus("Preset deleted.");
-});
-
+updatePanels();
 renderHistory();
-renderPresets();
 checkScannability();
+checkLibraries();
 </script>
 </body>
 </html>
