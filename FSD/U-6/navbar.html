@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Navbar</title>
+
+    <!-- Premium font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX"
+          crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu"
+            crossorigin="anonymous"></script>
+
+    <style>
+        body {
+            font-family: 'Manrope', sans-serif;
+        }
+
+        .navbar-brand,
+        .nav-link,
+        .dropdown-menu {
+            font-family: inherit;
+        }
+
+        .dropdown-menu {
+            max-height: 320px;
+            overflow-y: auto;
+        }
+
+        @media (min-width: 992px) {
+            .branches-menu {
+                columns: 2;
+                min-width: 360px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg bg-dark navbar-dark">
+        <div class="container-fluid">
+            <a href="#" class="navbar-brand fw-semibold">
+                <img class="d-inline-block rounded-circle"
+                     height="50"
+                     width="50"
+                     src="https://gingersauce.co/wp-content/uploads/2020/12/pasted-image-0-2-3-1024x950.png"
+                     alt="Shell logo">
+                &nbsp;&nbsp;Welcome! To Shell
+            </a>
+
+            <button class="navbar-toggler" type="button"
+                    data-bs-toggle="collapse" data-bs-target="#abc"
+                    aria-controls="abc" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="abc">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#">HOME</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">ABOUT</a>
+                    </li>
+
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="branchesDropdown"
+                           role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            BRANCHES
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end branches-menu"
+                            aria-labelledby="branchesDropdown">
+                            <li><a class="dropdown-item" href="#">Mumbai</a></li>
+                            <li><a class="dropdown-item" href="#">Delhi</a></li>
+                            <li><a class="dropdown-item" href="#">Bengaluru</a></li>
+                            <li><a class="dropdown-item" href="#">Hyderabad</a></li>
+                            <li><a class="dropdown-item" href="#">Chennai</a></li>
+                            <li><a class="dropdown-item" href="#">Kolkata</a></li>
+                            <li><a class="dropdown-item" href="#">Pune</a></li>
+                            <li><a class="dropdown-item" href="#">Ahmedabad</a></li>
+                            <li><a class="dropdown-item" href="#">Jaipur</a></li>
+                            <li><a class="dropdown-item" href="#">Surat</a></li>
+                            <li><a class="dropdown-item" href="#">Lucknow</a></li>
+                            <li><a class="dropdown-item" href="#">Kanpur</a></li>
+                            <li><a class="dropdown-item" href="#">Nagpur</a></li>
+                            <li><a class="dropdown-item" href="#">Indore</a></li>
+                            <li><a class="dropdown-item" href="#">Bhopal</a></li>
+                            <li><a class="dropdown-item" href="#">Patna</a></li>
+                            
+                        </ul>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Apply For Franchise</a>
+                    </li>
+                    
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+</body>
+</html>

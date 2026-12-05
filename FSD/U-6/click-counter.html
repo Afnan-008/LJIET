@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mouse Click Counter</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      font-family: system-ui, -apple-system, sans-serif;
+      background-color: #f4f6f8;
+      color: #1f2937;
+      user-select: none;
+      cursor: pointer;
+    }
+
+    .card {
+      background: #ffffff;
+      padding: 40px 60px;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+      text-align: center;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: 1.5rem;
+      color: #4b5563;
+    }
+
+    #count-display {
+      font-size: 5rem;
+      font-weight: 700;
+      color: #2563eb;
+      margin: 10px 0 25px;
+    }
+
+    .averages {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      margin: 0 0 25px;
+    }
+
+    .average-value {
+      display: block;
+      margin-top: 5px;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #111827;
+    }
+
+    .average-label {
+      font-size: 0.9rem;
+      color: #6b7280;
+    }
+
+    button {
+      padding: 10px 24px;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #ffffff;
+      background-color: #ef4444;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    button:hover {
+      background-color: #dc2626;
+    }
+
+    p {
+      margin-top: 20px;
+      font-size: 0.9rem;
+      color: #6b7280;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>Total Mouse Clicks</h1>
+    <div id="count-display">0</div>
+
+    <div class="averages">
+      <div>
+        <span class="average-label">Average clicks/second</span>
+        <span class="average-value" id="per-second">0.00</span>
+      </div>
+      <div>
+        <span class="average-label">Average clicks/minute</span>
+        <span class="average-value" id="per-minute">0.00</span>
+      </div>
+    </div>
+
+    <button id="reset-btn">Reset Counter</button>
+    <p>Click anywhere on the screen to count.</p>
+  </div>
+
+  <script>
+    let clickCount = 0;
+    let startTime = null;
+
+    const display = document.getElementById('count-display');
+    const perSecondDisplay = document.getElementById('per-second');
+    const perMinuteDisplay = document.getElementById('per-minute');
+    const resetBtn = document.getElementById('reset-btn');
+
+    function updateAverages() {
+      if (!startTime || clickCount === 0) {
+        perSecondDisplay.textContent = '0.00';
+        perMinuteDisplay.textContent = '0.00';
+        return;
+      }
+
+      // Use elapsed time since the first click, with a minimum duration
+      // to avoid dividing by zero immediately after that click.
+      const elapsedSeconds = Math.max((Date.now() - startTime) / 1000, 1);
+      const clicksPerSecond = clickCount / elapsedSeconds;
+
+      perSecondDisplay.textContent = clicksPerSecond.toFixed(2);
+      perMinuteDisplay.textContent = (clicksPerSecond * 60).toFixed(2);
+    }
+
+    document.addEventListener('click', () => {
+      if (startTime === null) {
+        startTime = Date.now();
+      }
+
+      clickCount++;
+      display.textContent = clickCount;
+      updateAverages();
+    });
+
+    resetBtn.addEventListener('click', (event) => {
+      event.stopPropagation();
+      clickCount = 0;
+      startTime = null;
+      display.textContent = '0';
+      updateAverages();
+    });
+  </script>
+
+</body>
+</html>

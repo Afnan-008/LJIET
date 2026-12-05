@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bootstrap 5.3.9 Offcanvas & Modal Demo</title>
+  <!-- Bootstrap 5.3.9 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
+     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+ 
+</head>
+<body class="bg-light">
+
+  <!-- Main Content Area -->
+  <div class="container py-5">
+    <div class="row justify-content-center">
+      <div class="col-md-6 col-lg-4">
+        
+        <!-- Product Card -->
+        <div class="card shadow-sm text-center">
+          <img 
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSwIBF-yLDdCSQJt2XxXVdliThfz7guPYtx31R12r0jiniRL22SPKF9UWo&s=10" 
+            class="card-img-top" 
+            alt="Rolex Cosmograph Daytona">
+          
+          <div class="card-body">
+            <h5 class="card-title">Rolex Cosmograph Daytona</h5>
+            <h6 class="card-title">Only for ₹23,90,000</h6>
+            <p class="card-text text-muted mb-3">Forged from ultra-resilient Oystersteel and radiant 18 ct yellow gold, this Rolex Cosmograph Daytona is the ultimate expression of sport-luxury prestige. Its crisp white dial, gold-rimmed chronograph counters, and iconic gold tachymeter bezel unite racetrack precision with timeless elegance.</p>
+            
+            <!-- Add to Cart Button -->
+            <button 
+              class="btn btn-primary btn-lg w-100" 
+              type="button" 
+              data-bs-toggle="offcanvas" 
+              data-bs-target="#cartOffcanvas" 
+              aria-controls="cartOffcanvas"> <i class="bi bi-cart4"></i>
+              Add to Cart
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Right-Side Offcanvas Component (Shopping Cart) -->
+  <div 
+    class="offcanvas offcanvas-end" 
+    tabindex="-1" 
+    id="cartOffcanvas" 
+    aria-labelledby="cartOffcanvasLabel">
+    
+    <div class="offcanvas-header">
+      <h5 class="offcanvas-title" id="cartOffcanvasLabel">Shopping Cart</h5>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    
+    <div class="offcanvas-body text-center">
+      <p class="text-success fw-semibold">Rolex Cosmograph Daytona is waiting to be on your wrist!</p>
+      
+      <!-- Rolex Image -->
+      <img 
+        src="https://cagau.com/cdn/shop/files/Rolex-Daytona-40-Yellow-Gold-Orange-Gemstone-ROLCOS0156-2-min.jpg?v=1721285480&width=1000" 
+        class="img-fluid rounded mb-3" 
+        alt="Rolex Cosmograph Daytona">
+      
+      <!-- Name and Price Only -->
+      <h5 class="mb-1">Rolex Cosmograph Daytona</h5>
+      <p class="fw-semibold text-muted mb-3">₹23,90,000</p>
+      <p>Make it yours before someone else grab it!</p>
+      
+      <!-- Checkout Button (Triggers Modal) -->
+      <button 
+        type="button" 
+        class="btn btn-success w-100" 
+        data-bs-toggle="modal" 
+        data-bs-target="#checkoutModal"> <i class="bi-credit-card"> </i>
+        Checkout
+      </button>
+    </div>
+  </div>
+
+  <!-- Confirmation Modal Component (No Header) -->
+  
+  <div class="modal fade" id="checkoutModal">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                
+                <div class="modal-header">
+                    <h1 class="modal-title fs-2">Checkout</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body">Are you sure you want to make the purchase?</div>
+
+                <div class="modal-footer">
+                    <button class="btn btn-success" data-bs-dismiss="modal">Close</button>
+                    <button class="btn btn-secondary" data-bs-dismiss="modal"> <i class="bi-cash"> </i> Make Payment</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+  <!-- Bootstrap 5.3.9 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+</body>
+</html>
