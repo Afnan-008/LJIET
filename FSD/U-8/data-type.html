@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script language="javascript" type="text/javascript">
+        // Primitive Data -Types
+        var a = undefined;
+        var b = "test";
+        var c = true;
+        var d = 5;
+        var e = null;
+        document.write(typeof(a)+"<br>");
+        document.write(typeof(b)+"<br>");
+        document.write(typeof(c)+"<br>");
+        document.write(typeof(d)+"<br>");
+        document.write(typeof(e)+"<br>");
+
+        // Non-primitive Data -Types
+        const person = {firstname:"Rahul",lastname:"XYZ",age:20} //Object
+        document.write(person.firstname)
+        document.write(person.lastname)
+        document.write(person.age)
+
+        //Array
+        let arr = [1,2,34,"abc",0.3456]
+        document.write("<br>"+arr)
+        document.write("<br>"+arr[1])
+        document.write("<br>"+arr[3])
+        document.write("<br>"+arr[4])
+        document.write("<br>"+arr.length)
+        document.write("<br>"+arr[arr.length-1])
+        document.write("<br>"+arr[arr.length-2]+"<br>")
+
+        //Array of object
+        let student = [ {name:"Rahul",age:20,rollno:78},
+                {name:"Mohan",age:18,rollno:79},
+                {name:"Magan",age:56,rollno:80},
+                {name:"Johan",age:45,rollno:81},
+        ]
+        document.write(student[0].name+"<br>")
+        document.write(student[0].age+"<br>")
+    </script>
+</head>
+<body>
+    
+</body>
+</html>

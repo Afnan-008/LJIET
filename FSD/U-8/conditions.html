@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        let a = 10;
+        let b = 20;
+        let c = 67;
+
+        // 1. Only if
+        if (a == 10) {
+            document.write("A is 10<br>");
+        }
+
+        // 2. if-else
+        if (a > b) {
+            document.write("A is Greater<br>");
+        } else {
+            document.write("B is Greater<br>");
+        }
+
+        // 3. if - else if - else
+        if (a > b) {
+            document.write("A is Greater<br>");
+        } else if (b > c) {
+            document.write("B is Greater<br>");
+        } else {
+            document.write("C is Greater<br>");
+        }
+
+        // switch
+        let role = "admin"
+        switch(role){
+            case "admin": console.log("Full Access!")
+                break;
+            case "editor": console.log("Edit Access!")
+                break;
+            case "viewer": console.log("Read-Only")
+                break;
+            default: console.log("No Access!")
+        }        
+
+        // Ternary Operator
+        let age = 2
+        let result = age>=18? "Adult":"Minor";
+        console.log(result)
+    </script>
+</head>
+<body>
+</body>
+</html>
