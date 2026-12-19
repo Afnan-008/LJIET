@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        // const Means Constant, throut the block it cannot be updated or redeclared.
+        const a = 5;
+        document.write(a)
+        // const a = 10; we cannot update const varibale but cannot redeclare const variable.
+        //a += 10; generate Error
+        document.write("<br>",a)
+
+        const b =10; 
+        console.log(b) // We can check the error in inspect mode.
+
+        document.write("<br>",a+b)
+        const c = a+b
+        document.write("<br>",c)
+
+        console.log(a+5+b+20)
+        console.log(a+b+"ABC")
+        console.log(a+5+"ABC"+b)
+        console.log("ABC"+a+b)
+        console.log("ABC"+a+b+50)
+    </script>
+</head>
+<body>
+    
+</body>
+</html>
