@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        let fruits = ['Apple','Banana']
+        document.write(fruits,"<br>")
+
+        fruits.push("Mango")
+        document.write(fruits,"<br>")
+
+        document.write(fruits.pop(),"<br>")
+        document.write(fruits,"<br>")
+
+        let nums = [1,2,3,4,5]
+        let sq = nums.map(num => num*num)
+        document.write(nums,"<br>")
+        document.write(sq,"<br>")
+
+        nums.forEach(name => {document.write("Number "+name+"<br>")})
+
+        let users = [
+            {id:1,name:"Amit"},
+            {id:2,name:"Rahul"},
+            {id:3,name:"Rudra"},
+            {id:4,name:"Ali"}
+        ]
+
+        let user = users.find(u => u.id==2)
+        console.log(user,"<br>")
+    </script>
+</head>
+<body>
+    
+</body>
+</html>

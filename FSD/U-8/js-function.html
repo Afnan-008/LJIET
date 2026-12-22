@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        function greet(name){
+          console.log("Hello "+name+"!")
+        }
+        greet("Afnan")
+        greet("Mufaddal")
+
+
+        function showMessage(){
+            {alert("Button Clicked!")}
+        }
+
+        function add(a,b){
+            return a+b;
+        }
+
+        document.write(add(5,10)+"<br>")
+
+        function info(first,last){
+            var full = first+" "+last
+            return full        }
+
+        function hello(){
+            var result = info("Afnan","Pathan")
+            document.write("Hello "+result+"<br>")
+        }
+        hello()
+    </script>
+</head>
+<body>
+    <input type="text" id="name" name="name" required placeholder="Enter Name">
+    <input type="button" value="Click Me" onclick="showMessage()">
+</body>
+</html>
