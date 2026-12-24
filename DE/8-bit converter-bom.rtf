@@ -1,0 +1,440 @@
+{\rtf1\ansi\ansicpg1252\deff0
+{\fonttbl{\f0\fswiss\fcharset0 Helvetica;}}
+\f0\fs22
+{\pard\sa120\fs36\b 8-bit converter \u8212? Build Guide\par}
+{\pard\sb160\sa80\fs28\b BOM\par}
+{\pard\sb100\sa40\fs24\b Boards\par}
+{\pard\li360\fi-180 \bullet\tab Full pin-board  \u215?3\par}
+{\pard\li360\fi-180 \bullet\tab Full power rail  \u215?4\par}
+{\pard\sb100\sa40\fs24\b Chips\par}
+{\pard\li360\fi-180 \bullet\tab 74LS08 \u8212? Quad 2-input AND  \u215?2\par}
+{\pard\li360\fi-180 \bullet\tab 74LS283 \u8212? 4-bit binary full adder  \u215?7\par}
+{\pard\li360\fi-180 \bullet\tab 74LS32 \u8212? Quad 2-input OR  \u215?3\par}
+{\pard\li360\fi-180 \bullet\tab 74LS47 \u8212? BCD to 7-segment decoder/driver  \u215?3\par}
+{\pard\sb100\sa40\fs24\b Discrete parts\par}
+{\pard\li360\fi-180 \bullet\tab 7-segment display (common anode) (red)  \u215?3\par}
+{\pard\li360\fi-180 \bullet\tab DIP switch (8-position)  \u215?1\par}
+{\pard\li360\fi-180 \bullet\tab Resistor \u8212? 100\u937?  \u215?3\par}
+{\pard\li360\fi-180 \bullet\tab Resistor \u8212? 330\u937?  \u215?8\par}
+{\pard\sb100\sa40\fs24\b Power\par}
+{\pard\li360\fi-180 \bullet\tab Power supply (5 V)  \u215?1\par}
+{\pard\sb100\sa40\fs24\b Wires\par}
+{\pard\li360\fi-180 \bullet\tab [1] Jumper wire (red, 1.7 cm)  \u215?11\par}
+{\pard\li360\fi-180 \bullet\tab [2] Jumper wire (red, 1.9 cm)  \u215?3\par}
+{\pard\li360\fi-180 \bullet\tab [3] Jumper wire (red, 2.0 cm)  \u215?10\par}
+{\pard\li360\fi-180 \bullet\tab [4] Jumper wire (red, 2.1 cm)  \u215?1\par}
+{\pard\li360\fi-180 \bullet\tab [5] Jumper wire (red, 2.2 cm)  \u215?3\par}
+{\pard\li360\fi-180 \bullet\tab [6] Jumper wire (red, 4.2 cm)  \u215?1\par}
+{\pard\li360\fi-180 \bullet\tab [7] Jumper wire (red, 4.3 cm)  \u215?1\par}
+{\pard\li360\fi-180 \bullet\tab [8] Jumper wire (red, 6.3 cm)  \u215?1\par}
+{\pard\li360\fi-180 \bullet\tab [9] Jumper wire (red, 7.2 cm)  \u215?1\par}
+{\pard\li360\fi-180 \bullet\tab [10] Jumper wire (red, 7.9 cm)  \u215?1\par}
+{\pard\li360\fi-180 \bullet\tab [11] Jumper wire (black, 1.7 cm)  \u215?14\par}
+{\pard\li360\fi-180 \bullet\tab [12] Jumper wire (black, 1.9 cm)  \u215?4\par}
+{\pard\li360\fi-180 \bullet\tab [13] Jumper wire (black, 2.0 cm)  \u215?12\par}
+{\pard\li360\fi-180 \bullet\tab [14] Jumper wire (black, 2.1 cm)  \u215?5\par}
+{\pard\li360\fi-180 \bullet\tab [15] Jumper wire (black, 2.2 cm)  \u215?5\par}
+{\pard\li360\fi-180 \bullet\tab [16] Jumper wire (black, 2.6 cm)  \u215?1\par}
+{\pard\li360\fi-180 \bullet\tab [17] Jumper wire (black, 3.3 cm)  \u215?1\par}
+{\pard\li360\fi-180 \bullet\tab [18] Jumper wire (black, 5.6 cm)  \u215?1\par}
+{\pard\li360\fi-180 \bullet\tab [19] Jumper wire (black, 5.7 cm)  \u215?1\par}
+{\pard\li360\fi-180 \bullet\tab [20] Jumper wire (black, 6.5 cm)  \u215?1\par}
+{\pard\li360\fi-180 \bullet\tab [21] Jumper wire (black, 6.8 cm)  \u215?1\par}
+{\pard\li360\fi-180 \bullet\tab [22] Jumper wire (blue, 2.1 cm)  \u215?6\par}
+{\pard\li360\fi-180 \bullet\tab [23] Jumper wire (blue, 2.6 cm)  \u215?1\par}
+{\pard\li360\fi-180 \bullet\tab [24] Jumper wire (blue, 2.7 cm)  \u215?1\par}
+{\pard\li360\fi-180 \bullet\tab [25] Jumper wire (blue, 3.3 cm)  \u215?1\par}
+{\pard\li360\fi-180 \bullet\tab [26] Jumper wire (blue, 5.9 cm)  \u215?1\par}
+{\pard\li360\fi-180 \bullet\tab [27] Jumper wire (blue, 6.2 cm)  \u215?1\par}
+{\pard\li360\fi-180 \bullet\tab [28] Jumper wire (blue, 8.9 cm)  \u215?1\par}
+{\pard\li360\fi-180 \bullet\tab [29] Jumper wire (blue, 15.7 cm)  \u215?1\par}
+{\pard\li360\fi-180 \bullet\tab [30] Jumper wire (blue, 16.4 cm)  \u215?1\par}
+{\pard\li360\fi-180 \bullet\tab [31] Jumper wire (green, 3.7 cm)  \u215?1\par}
+{\pard\li360\fi-180 \bullet\tab [32] Jumper wire (green, 3.9 cm)  \u215?2\par}
+{\pard\li360\fi-180 \bullet\tab [33] Jumper wire (green, 4.1 cm)  \u215?1\par}
+{\pard\li360\fi-180 \bullet\tab [34] Jumper wire (green, 4.2 cm)  \u215?2\par}
+{\pard\li360\fi-180 \bullet\tab [35] Jumper wire (green, 4.4 cm)  \u215?1\par}
+{\pard\li360\fi-180 \bullet\tab [36] Jumper wire (green, 4.5 cm)  \u215?1\par}
+{\pard\li360\fi-180 \bullet\tab [37] Jumper wire (green, 4.6 cm)  \u215?1\par}
+{\pard\li360\fi-180 \bullet\tab [38] Jumper wire (green, 4.8 cm)  \u215?1\par}
+{\pard\li360\fi-180 \bullet\tab [39] Jumper wire (green, 5.1 cm)  \u215?1\par}
+{\pard\li360\fi-180 \bullet\tab [40] Jumper wire (green, 5.4 cm)  \u215?2\par}
+{\pard\li360\fi-180 \bullet\tab [41] Jumper wire (green, 6.2 cm)  \u215?1\par}
+{\pard\li360\fi-180 \bullet\tab [42] Jumper wire (green, 6.4 cm)  \u215?1\par}
+{\pard\li360\fi-180 \bullet\tab [43] Jumper wire (green, 6.6 cm)  \u215?1\par}
+{\pard\li360\fi-180 \bullet\tab [44] Jumper wire (green, 6.9 cm)  \u215?1\par}
+{\pard\li360\fi-180 \bullet\tab [45] Jumper wire (green, 7.2 cm)  \u215?1\par}
+{\pard\li360\fi-180 \bullet\tab [46] Jumper wire (green, 7.7 cm)  \u215?1\par}
+{\pard\li360\fi-180 \bullet\tab [47] Jumper wire (green, 7.9 cm)  \u215?1\par}
+{\pard\li360\fi-180 \bullet\tab [48] Jumper wire (green, 8.0 cm)  \u215?1\par}
+{\pard\li360\fi-180 \bullet\tab [49] Jumper wire (green, 8.3 cm)  \u215?1\par}
+{\pard\li360\fi-180 \bullet\tab [50] Jumper wire (green, 8.5 cm)  \u215?1\par}
+{\pard\li360\fi-180 \bullet\tab [51] Jumper wire (green, 8.9 cm)  \u215?2\par}
+{\pard\li360\fi-180 \bullet\tab [52] Jumper wire (green, 10.0 cm)  \u215?1\par}
+{\pard\li360\fi-180 \bullet\tab [53] Jumper wire (green, 10.8 cm)  \u215?1\par}
+{\pard\li360\fi-180 \bullet\tab [54] Jumper wire (green, 12.6 cm)  \u215?1\par}
+{\pard\li360\fi-180 \bullet\tab [55] Jumper wire (green, 14.9 cm)  \u215?1\par}
+{\pard\li360\fi-180 \bullet\tab [56] Jumper wire (green, 15.0 cm)  \u215?1\par}
+{\pard\li360\fi-180 \bullet\tab [57] Jumper wire (green, 16.7 cm)  \u215?1\par}
+{\pard\li360\fi-180 \bullet\tab [58] Jumper wire (green, 17.8 cm)  \u215?1\par}
+{\pard\li360\fi-180 \bullet\tab [59] Jumper wire (green, 18.0 cm)  \u215?1\par}
+{\pard\li360\fi-180 \bullet\tab [60] Jumper wire (green, 18.1 cm)  \u215?2\par}
+{\pard\li360\fi-180 \bullet\tab [61] Jumper wire (green, 23.1 cm)  \u215?1\par}
+{\pard\li360\fi-180 \bullet\tab [62] Jumper wire (yellow, 3.2 cm)  \u215?1\par}
+{\pard\li360\fi-180 \bullet\tab [63] Jumper wire (yellow, 3.5 cm)  \u215?1\par}
+{\pard\li360\fi-180 \bullet\tab [64] Jumper wire (yellow, 4.2 cm)  \u215?1\par}
+{\pard\li360\fi-180 \bullet\tab [65] Jumper wire (yellow, 4.7 cm)  \u215?1\par}
+{\pard\li360\fi-180 \bullet\tab [66] Jumper wire (yellow, 5.8 cm)  \u215?1\par}
+{\pard\li360\fi-180 \bullet\tab [67] Jumper wire (yellow, 6.2 cm)  \u215?1\par}
+{\pard\li360\fi-180 \bullet\tab [68] Jumper wire (yellow, 7.3 cm)  \u215?2\par}
+{\pard\li360\fi-180 \bullet\tab [69] Jumper wire (yellow, 7.9 cm)  \u215?1\par}
+{\pard\li360\fi-180 \bullet\tab [70] Jumper wire (yellow, 8.5 cm)  \u215?1\par}
+{\pard\li360\fi-180 \bullet\tab [71] Jumper wire (yellow, 10.6 cm)  \u215?1\par}
+{\pard\li360\fi-180 \bullet\tab [72] Jumper wire (yellow, 11.7 cm)  \u215?1\par}
+{\pard\li360\fi-180 \bullet\tab [73] Jumper wire (yellow, 12.8 cm)  \u215?1\par}
+{\pard\li360\fi-180 \bullet\tab [74] Jumper wire (yellow, 16.4 cm)  \u215?1\par}
+{\pard\li360\fi-180 \bullet\tab [75] Jumper wire (yellow, 21.4 cm)  \u215?1\par}
+{\pard\li360\fi-180 \bullet\tab [76] Jumper wire (orange, 7.3 cm)  \u215?1\par}
+{\pard\li360\fi-180 \bullet\tab [77] Jumper wire (orange, 7.8 cm)  \u215?1\par}
+{\pard\li360\fi-180 \bullet\tab [78] Jumper wire (orange, 8.4 cm)  \u215?1\par}
+{\pard\li360\fi-180 \bullet\tab [79] Jumper wire (orange, 8.6 cm)  \u215?1\par}
+{\pard\li360\fi-180 \bullet\tab [80] Jumper wire (orange, 9.6 cm)  \u215?1\par}
+{\pard\li360\fi-180 \bullet\tab [81] Jumper wire (orange, 9.8 cm)  \u215?1\par}
+{\pard\li360\fi-180 \bullet\tab [82] Jumper wire (orange, 10.4 cm)  \u215?1\par}
+{\pard\li360\fi-180 \bullet\tab [83] Jumper wire (orange, 10.5 cm)  \u215?1\par}
+{\pard\li360\fi-180 \bullet\tab [84] Jumper wire (orange, 10.6 cm)  \u215?1\par}
+{\pard\li360\fi-180 \bullet\tab [85] Jumper wire (orange, 11.4 cm)  \u215?1\par}
+{\pard\li360\fi-180 \bullet\tab [86] Jumper wire (orange, 11.6 cm)  \u215?2\par}
+{\pard\li360\fi-180 \bullet\tab [87] Jumper wire (orange, 11.7 cm)  \u215?1\par}
+{\pard\li360\fi-180 \bullet\tab [88] Jumper wire (orange, 12.1 cm)  \u215?1\par}
+{\pard\li360\fi-180 \bullet\tab [89] Jumper wire (orange, 12.3 cm)  \u215?1\par}
+{\pard\li360\fi-180 \bullet\tab [90] Jumper wire (orange, 12.5 cm)  \u215?1\par}
+{\pard\li360\fi-180 \bullet\tab [91] Jumper wire (orange, 14.1 cm)  \u215?1\par}
+{\pard\li360\fi-180 \bullet\tab [92] Jumper wire (orange, 14.9 cm)  \u215?1\par}
+{\pard\li360\fi-180 \bullet\tab [93] Jumper wire (orange, 18.4 cm)  \u215?1\par}
+{\pard\li360\fi-180 \bullet\tab [94] Jumper wire (orange, 20.3 cm)  \u215?1\par}
+{\pard\li360\fi-180 \bullet\tab [95] Jumper wire (orange, 22.1 cm)  \u215?1\par}
+{\pard\li360\fi-180 \bullet\tab [96] Jumper wire (white, 4.7 cm)  \u215?1\par}
+{\pard\li360\fi-180 \bullet\tab [97] Jumper wire (white, 6.4 cm)  \u215?1\par}
+{\pard\li360\fi-180 \bullet\tab [98] Jumper wire (white, 8.3 cm)  \u215?1\par}
+{\pard\li360\fi-180 \bullet\tab [99] Jumper wire (white, 8.7 cm)  \u215?1\par}
+{\pard\li360\fi-180 \bullet\tab [100] Jumper wire (white, 9.8 cm)  \u215?1\par}
+{\pard\li360\fi-180 \bullet\tab [101] Jumper wire (white, 10.4 cm)  \u215?1\par}
+{\pard\li360\fi-180 \bullet\tab [102] Jumper wire (white, 10.7 cm)  \u215?1\par}
+{\pard\li360\fi-180 \bullet\tab [103] Jumper wire (white, 12.4 cm)  \u215?1\par}
+{\pard\li360\fi-180 \bullet\tab [104] Jumper wire (white, 14.4 cm)  \u215?1\par}
+{\pard\li360\fi-180 \bullet\tab [105] Jumper wire (white, 19.2 cm)  \u215?1\par}
+{\pard\li360\fi-180 \bullet\tab [106] Jumper wire (white, 20.3 cm)  \u215?1\par}
+{\pard\li360\fi-180 \bullet\tab [107] Jumper wire (purple, 3.2 cm)  \u215?3\par}
+{\pard\li360\fi-180 \bullet\tab [108] Jumper wire (purple, 3.4 cm)  \u215?1\par}
+{\pard\li360\fi-180 \bullet\tab [109] Jumper wire (purple, 4.2 cm)  \u215?1\par}
+{\pard\li360\fi-180 \bullet\tab [110] Jumper wire (purple, 4.4 cm)  \u215?1\par}
+{\pard\li360\fi-180 \bullet\tab [111] Jumper wire (purple, 4.7 cm)  \u215?1\par}
+{\pard\li360\fi-180 \bullet\tab [112] Jumper wire (purple, 4.8 cm)  \u215?1\par}
+{\pard\li360\fi-180 \bullet\tab [113] Jumper wire (purple, 10.7 cm)  \u215?1\par}
+{\pard\li360\fi-180 \bullet\tab [114] Jumper wire (purple, 15.2 cm)  \u215?1\par}
+{\pard\li360\fi-180 \bullet\tab [115] Jumper wire (purple, 15.4 cm)  \u215?1\par}
+{\pard\li360\fi-180 \bullet\tab [116] Jumper wire (purple, 22.6 cm)  \u215?1\par}
+{\pard\sb160\sa80\fs28\b Steps\par}
+{\pard\sb100\sa40\fs24\b Place the boards\par}
+{\pard\li360\fi-180 1.\tab Assemble a breadboard (Full power rail + Full pin-board + Full power rail + Full pin-board + Full power rail + Full pin-board + Full power rail) near column -38, row -28.03.\par}
+{\pard\sb100\sa40\fs24\b Power\par}
+{\pard\li360\fi-180 1.\tab Set up the Power supply to 5 V and place it on the desk.\par}
+{\pard\li360\fi-180 2.\tab Run a red wire [1]: DIP switch (8-position) pin 1 (1A) \u8594? + rail (bb3).\par}
+{\pard\li360\fi-180 3.\tab Run a red wire [1]: DIP switch (8-position) pin 2 (2A) \u8594? + rail (bb3).\par}
+{\pard\li360\fi-180 4.\tab Run a red wire [1]: DIP switch (8-position) pin 3 (3A) \u8594? + rail (bb3).\par}
+{\pard\li360\fi-180 5.\tab Run a red wire [1]: DIP switch (8-position) pin 4 (4A) \u8594? + rail (bb3).\par}
+{\pard\li360\fi-180 6.\tab Run a red wire [1]: DIP switch (8-position) pin 5 (5A) \u8594? + rail (bb3).\par}
+{\pard\li360\fi-180 7.\tab Run a red wire [2]: DIP switch (8-position) pin 6 (6A) \u8594? + rail (bb3).\par}
+{\pard\li360\fi-180 8.\tab Run a red wire [2]: DIP switch (8-position) pin 7 (7A) \u8594? + rail (bb3).\par}
+{\pard\li360\fi-180 9.\tab Run a red wire [2]: DIP switch (8-position) pin 8 (8A) \u8594? + rail (bb3).\par}
+{\pard\li360\fi-180 10.\tab Run a red wire [1]: 74LS47 pin 3 (LT) \u8594? + rail (bb7).\par}
+{\pard\li360\fi-180 11.\tab Run a red wire [1]: 74LS47 pin 5 (RBI) \u8594? + rail (bb7).\par}
+{\pard\li360\fi-180 12.\tab Run a red wire [1]: 74LS47 pin 3 (LT) \u8594? + rail (bb7).\par}
+{\pard\li360\fi-180 13.\tab Run a red wire [1]: 74LS47 pin 5 (RBI) \u8594? + rail (bb7).\par}
+{\pard\li360\fi-180 14.\tab Run a red wire [1]: 74LS47 pin 3 (LT) \u8594? + rail (bb7).\par}
+{\pard\li360\fi-180 15.\tab Run a red wire [1]: 74LS47 pin 5 (RBI) \u8594? + rail (bb7).\par}
+{\pard\li360\fi-180 16.\tab Run a red wire [5]: 74LS283 pin 16 (VCC) \u8594? + rail (bb1).\par}
+{\pard\li360\fi-180 17.\tab Run a red wire [3]: 74LS32 pin 14 (VCC) \u8594? + rail (bb1).\par}
+{\pard\li360\fi-180 18.\tab Run a red wire [3]: 74LS08 pin 14 (VCC) \u8594? + rail (bb1).\par}
+{\pard\li360\fi-180 19.\tab Run a red wire [3]: 74LS283 pin 16 (VCC) \u8594? + rail (bb1).\par}
+{\pard\li360\fi-180 20.\tab Run a red wire [5]: 74LS283 pin 16 (VCC) \u8594? + rail (bb1).\par}
+{\pard\li360\fi-180 21.\tab Run a red wire [6]: 74LS283 pin 16 (VCC) \u8594? + rail (bb3).\par}
+{\pard\li360\fi-180 22.\tab Run a red wire [5]: 74LS32 pin 14 (VCC) \u8594? + rail (bb3).\par}
+{\pard\li360\fi-180 23.\tab Run a red wire [3]: 74LS283 pin 16 (VCC) \u8594? + rail (bb3).\par}
+{\pard\li360\fi-180 24.\tab Run a red wire [3]: 74LS32 pin 14 (VCC) \u8594? + rail (bb3).\par}
+{\pard\li360\fi-180 25.\tab Run a red wire [3]: 74LS08 pin 14 (VCC) \u8594? + rail (bb3).\par}
+{\pard\li360\fi-180 26.\tab Run a red wire [4]: 74LS283 pin 16 (VCC) \u8594? + rail (bb3).\par}
+{\pard\li360\fi-180 27.\tab Run a red wire [3]: 74LS283 pin 16 (VCC) \u8594? + rail (bb5).\par}
+{\pard\li360\fi-180 28.\tab Run a red wire [3]: 74LS47 pin 16 (VCC) \u8594? + rail (bb5).\par}
+{\pard\li360\fi-180 29.\tab Run a red wire [3]: 74LS47 pin 16 (VCC) \u8594? + rail (bb5).\par}
+{\pard\li360\fi-180 30.\tab Run a red wire [3]: 74LS47 pin 16 (VCC) \u8594? + rail (bb5).\par}
+{\pard\li360\fi-180 31.\tab Run a black wire [11]: 74LS283 pin 12 (A4) \u8594? - rail (bb1).\par}
+{\pard\li360\fi-180 32.\tab Run a black wire [11]: 74LS283 pin 15 (B3) \u8594? - rail (bb1).\par}
+{\pard\li360\fi-180 33.\tab Run a black wire [11]: 74LS283 pin 11 (B4) \u8594? - rail (bb1).\par}
+{\pard\li360\fi-180 34.\tab Run a black wire [15]: 74LS283 pin 7 (C0) \u8594? - rail (bb3).\par}
+{\pard\li360\fi-180 35.\tab Run a black wire [11]: 74LS283 pin 15 (B3) \u8594? - rail (bb1).\par}
+{\pard\li360\fi-180 36.\tab Run a black wire [12]: 74LS283 pin 11 (B4) \u8594? - rail (bb1).\par}
+{\pard\li360\fi-180 37.\tab Run a black wire [14]: 74LS283 pin 7 (C0) \u8594? - rail (bb3).\par}
+{\pard\li360\fi-180 38.\tab Run a black wire [11]: 74LS283 pin 15 (B3) \u8594? - rail (bb1).\par}
+{\pard\li360\fi-180 39.\tab Run a black wire [11]: 74LS283 pin 11 (B4) \u8594? - rail (bb1).\par}
+{\pard\li360\fi-180 40.\tab Run a black wire [15]: 74LS283 pin 7 (C0) \u8594? - rail (bb3).\par}
+{\pard\li360\fi-180 41.\tab Run a black wire [11]: 74LS283 pin 15 (B3) \u8594? - rail (bb3).\par}
+{\pard\li360\fi-180 42.\tab Run a black wire [12]: 74LS283 pin 11 (B4) \u8594? - rail (bb3).\par}
+{\pard\li360\fi-180 43.\tab Run a black wire [13]: 74LS283 pin 7 (C0) \u8594? - rail (bb5).\par}
+{\pard\li360\fi-180 44.\tab Run a black wire [11]: 74LS283 pin 15 (B3) \u8594? - rail (bb3).\par}
+{\pard\li360\fi-180 45.\tab Run a black wire [11]: 74LS283 pin 11 (B4) \u8594? - rail (bb3).\par}
+{\pard\li360\fi-180 46.\tab Run a black wire [13]: 74LS283 pin 7 (C0) \u8594? - rail (bb5).\par}
+{\pard\li360\fi-180 47.\tab Run a black wire [11]: 74LS283 pin 12 (A4) \u8594? - rail (bb3).\par}
+{\pard\li360\fi-180 48.\tab Run a black wire [12]: 74LS283 pin 15 (B3) \u8594? - rail (bb3).\par}
+{\pard\li360\fi-180 49.\tab Run a black wire [11]: 74LS283 pin 11 (B4) \u8594? - rail (bb3).\par}
+{\pard\li360\fi-180 50.\tab Run a black wire [13]: 74LS283 pin 7 (C0) \u8594? - rail (bb5).\par}
+{\pard\li360\fi-180 51.\tab Run a black wire [11]: 74LS283 pin 15 (B3) \u8594? - rail (bb5).\par}
+{\pard\li360\fi-180 52.\tab Run a black wire [12]: 74LS283 pin 11 (B4) \u8594? - rail (bb5).\par}
+{\pard\li360\fi-180 53.\tab Run a black wire [13]: 74LS283 pin 7 (C0) \u8594? - rail (bb7).\par}
+{\pard\li360\fi-180 54.\tab Run a black wire [11]: 74LS08 pin 12 (4A) \u8594? - rail (bb3).\par}
+{\pard\li360\fi-180 55.\tab Run a black wire [11]: 74LS08 pin 13 (4B) \u8594? - rail (bb3).\par}
+{\pard\li360\fi-180 56.\tab Run a black wire [15]: 74LS47 pin 2 (C) \u8594? - rail (bb7).\par}
+{\pard\li360\fi-180 57.\tab Run a black wire [13]: 74LS47 pin 6 (D) \u8594? - rail (bb7).\par}
+{\pard\li360\fi-180 58.\tab Run a black wire [14]: 74LS283 pin 8 (GND) \u8594? - rail (bb3).\par}
+{\pard\li360\fi-180 59.\tab Run a black wire [14]: 74LS32 pin 7 (GND) \u8594? - rail (bb3).\par}
+{\pard\li360\fi-180 60.\tab Run a black wire [14]: 74LS08 pin 7 (GND) \u8594? - rail (bb3).\par}
+{\pard\li360\fi-180 61.\tab Run a black wire [14]: 74LS283 pin 8 (GND) \u8594? - rail (bb3).\par}
+{\pard\li360\fi-180 62.\tab Run a black wire [17]: 74LS283 pin 8 (GND) \u8594? - rail (bb3).\par}
+{\pard\li360\fi-180 63.\tab Run a black wire [13]: 74LS283 pin 8 (GND) \u8594? - rail (bb5).\par}
+{\pard\li360\fi-180 64.\tab Run a black wire [15]: 74LS32 pin 7 (GND) \u8594? - rail (bb5).\par}
+{\pard\li360\fi-180 65.\tab Run a black wire [13]: 74LS283 pin 8 (GND) \u8594? - rail (bb5).\par}
+{\pard\li360\fi-180 66.\tab Run a black wire [13]: 74LS32 pin 7 (GND) \u8594? - rail (bb5).\par}
+{\pard\li360\fi-180 67.\tab Run a black wire [13]: 74LS08 pin 7 (GND) \u8594? - rail (bb5).\par}
+{\pard\li360\fi-180 68.\tab Run a black wire [16]: 74LS283 pin 8 (GND) \u8594? - rail (bb5).\par}
+{\pard\li360\fi-180 69.\tab Run a black wire [13]: 74LS283 pin 8 (GND) \u8594? - rail (bb7).\par}
+{\pard\li360\fi-180 70.\tab Run a black wire [15]: 74LS47 pin 8 (GND) \u8594? - rail (bb7).\par}
+{\pard\li360\fi-180 71.\tab Run a black wire [13]: 74LS47 pin 8 (GND) \u8594? - rail (bb7).\par}
+{\pard\li360\fi-180 72.\tab Run a black wire [13]: 74LS47 pin 8 (GND) \u8594? - rail (bb7).\par}
+{\pard\li360\fi-180 73.\tab Run a red wire [9]: + rail (bb1) \u8594? + rail (bb3).\par}
+{\pard\li360\fi-180 74.\tab Run a red wire [10]: + rail (bb3) \u8594? + rail (bb5).\par}
+{\pard\li360\fi-180 75.\tab Run a red wire [8]: + rail (bb5) \u8594? + rail (bb7).\par}
+{\pard\li360\fi-180 76.\tab Run a black wire [19]: - rail (bb1) \u8594? - rail (bb3).\par}
+{\pard\li360\fi-180 77.\tab Run a black wire [18]: - rail (bb3) \u8594? - rail (bb5).\par}
+{\pard\li360\fi-180 78.\tab Run a black wire [21]: - rail (bb5) \u8594? - rail (bb7).\par}
+{\pard\li360\fi-180 79.\tab Run a red wire [7]: Power supply + \u8594? + rail (bb3).\par}
+{\pard\li360\fi-180 80.\tab Run a black wire [20]: Power supply - \u8594? - rail (bb3).\par}
+{\pard\sb100\sa40\fs24\b Seat the chips\par}
+{\pard\li360\fi-180 1.\tab Seat a 74LS283 straddling e14\u8211?f21, pin 1 at bb2.e14.\par}
+{\pard\li360\fi-180 2.\tab Seat a 74LS32 straddling e25\u8211?f31, pin 1 at bb2.e25.\par}
+{\pard\li360\fi-180 3.\tab Seat a 74LS08 straddling e35\u8211?f41, pin 1 at bb2.e35.\par}
+{\pard\li360\fi-180 4.\tab Seat a 74LS283 straddling e45\u8211?f52, pin 1 at bb2.e45.\par}
+{\pard\li360\fi-180 5.\tab Seat a 74LS283 straddling e56\u8211?f63, pin 1 at bb2.e56.\par}
+{\pard\li360\fi-180 6.\tab Seat a 74LS283 straddling e3\u8211?f10, pin 1 at bb4.e3.\par}
+{\pard\li360\fi-180 7.\tab Seat a 74LS32 straddling e14\u8211?f20, pin 1 at bb4.e14.\par}
+{\pard\li360\fi-180 8.\tab Seat a 74LS283 straddling e24\u8211?f31, pin 1 at bb4.e24.\par}
+{\pard\li360\fi-180 9.\tab Seat a 74LS32 straddling e35\u8211?f41, pin 1 at bb4.e35.\par}
+{\pard\li360\fi-180 10.\tab Seat a 74LS08 straddling e45\u8211?f51, pin 1 at bb4.e45.\par}
+{\pard\li360\fi-180 11.\tab Seat a 74LS283 straddling e55\u8211?f62, pin 1 at bb4.e55.\par}
+{\pard\li360\fi-180 12.\tab Seat a 74LS283 straddling e3\u8211?f10, pin 1 at bb6.e3.\par}
+{\pard\li360\fi-180 13.\tab Seat a 74LS47 straddling e13\u8211?f20, pin 1 at bb6.e13.\par}
+{\pard\li360\fi-180 14.\tab Seat a 74LS47 straddling e23\u8211?f30, pin 1 at bb6.e23.\par}
+{\pard\li360\fi-180 15.\tab Seat a 74LS47 straddling e33\u8211?f40, pin 1 at bb6.e33.\par}
+{\pard\sb100\sa40\fs24\b Add discrete parts\par}
+{\pard\li360\fi-180 1.\tab Place a DIP switch (8-position) straddling e3\u8211?f10, pin 1 at bb2.e3.\par}
+{\pard\li360\fi-180 2.\tab Place a 7-segment display (common anode) (red) straddling d44\u8211?h48, pin 1 at bb6.d44.\par}
+{\pard\li360\fi-180 3.\tab Place a 7-segment display (common anode) (red) straddling d51\u8211?h55, pin 1 at bb6.d51.\par}
+{\pard\li360\fi-180 4.\tab Place a 7-segment display (common anode) (red) straddling d58\u8211?h62, pin 1 at bb6.d58.\par}
+{\pard\li360\fi-180 5.\tab Place a Resistor (330\u937?) with leads at bb2.j3, bb1.-1.\par}
+{\pard\li360\fi-180 6.\tab Place a Resistor (330\u937?) with leads at bb2.j4, bb1.-2.\par}
+{\pard\li360\fi-180 7.\tab Place a Resistor (330\u937?) with leads at bb2.j5, bb1.-3.\par}
+{\pard\li360\fi-180 8.\tab Place a Resistor (330\u937?) with leads at bb2.j6, bb1.-4.\par}
+{\pard\li360\fi-180 9.\tab Place a Resistor (330\u937?) with leads at bb2.j7, bb1.-5.\par}
+{\pard\li360\fi-180 10.\tab Place a Resistor (330\u937?) with leads at bb2.j8, bb1.-6.\par}
+{\pard\li360\fi-180 11.\tab Place a Resistor (330\u937?) with leads at bb2.j9, bb1.-7.\par}
+{\pard\li360\fi-180 12.\tab Place a Resistor (330\u937?) with leads at bb2.j10, bb1.-8.\par}
+{\pard\li360\fi-180 13.\tab Place a Resistor (100\u937?) with leads at bb6.a46, bb7.+37.\par}
+{\pard\li360\fi-180 14.\tab Place a Resistor (100\u937?) with leads at bb6.a53, bb7.+43.\par}
+{\pard\li360\fi-180 15.\tab Place a Resistor (100\u937?) with leads at bb6.a60, bb7.+49.\par}
+{\pard\sb100\sa40\fs24\b Run the signal wires\par}
+{\pard\li360\fi-180 1.\tab Wire the signal net (2 wires).\par}
+{\pard\li720\fi-180 \u8211?\tab [50] 74LS283 pin 1 (S2) \u8594? 74LS08 pin 5 (2B)\par}
+{\pard\li720\fi-180 \u8211?\tab [36] 74LS08 pin 5 (2B) \u8594? 74LS283 pin 14 (A3)\par}
+{\pard\li360\fi-180 2.\tab Wire the signal net (2 wires).\par}
+{\pard\li720\fi-180 \u8211?\tab [23] 74LS283 pin 6 (B1) \u8594? 74LS283 pin 2 (B2)\par}
+{\pard\li720\fi-180 \u8211?\tab [26] 74LS283 pin 6 (B1) \u8594? 74LS08 pin 3 (1Y)\par}
+{\pard\li360\fi-180 3.\tab Wire the signal net (2 wires).\par}
+{\pard\li720\fi-180 \u8211?\tab [66] DIP switch (8-position) pin 15 (2B) \u8594? 74LS283 pin 3 (A2)\par}
+{\pard\li720\fi-180 \u8211?\tab [63] 74LS283 pin 3 (A2) \u8594? 74LS32 pin 1 (1A)\par}
+{\pard\li360\fi-180 4.\tab Wire the signal net (2 wires).\par}
+{\pard\li720\fi-180 \u8211?\tab [35] 74LS283 pin 4 (S1) \u8594? 74LS32 pin 4 (2A)\par}
+{\pard\li720\fi-180 \u8211?\tab [41] 74LS32 pin 4 (2A) \u8594? 74LS283 pin 3 (A2)\par}
+{\pard\li360\fi-180 5.\tab Wire the signal net (2 wires).\par}
+{\pard\li720\fi-180 \u8211?\tab [70] DIP switch (8-position) pin 14 (3B) \u8594? 74LS283 pin 5 (A1)\par}
+{\pard\li720\fi-180 \u8211?\tab [62] 74LS283 pin 5 (A1) \u8594? 74LS32 pin 2 (1B)\par}
+{\pard\li360\fi-180 6.\tab Wire the signal net (1 wire).\par}
+{\pard\li720\fi-180 \u8211?\tab [107] 74LS32 pin 3 (1Y) \u8594? 74LS08 pin 1 (1A)\par}
+{\pard\li360\fi-180 7.\tab Wire the signal net (2 wires).\par}
+{\pard\li720\fi-180 \u8211?\tab [72] DIP switch (8-position) pin 13 (4B) \u8594? 74LS32 pin 5 (2B)\par}
+{\pard\li720\fi-180 \u8211?\tab [68] 74LS32 pin 5 (2B) \u8594? 74LS283 pin 5 (A1)\par}
+{\pard\li360\fi-180 8.\tab Wire the signal net (1 wire).\par}
+{\pard\li720\fi-180 \u8211?\tab [107] 74LS32 pin 6 (2Y) \u8594? 74LS08 pin 4 (2A)\par}
+{\pard\li360\fi-180 9.\tab Wire the signal net (2 wires).\par}
+{\pard\li720\fi-180 \u8211?\tab [65] DIP switch (8-position) pin 16 (1B) \u8594? 74LS283 pin 14 (A3)\par}
+{\pard\li720\fi-180 \u8211?\tab [69] 74LS283 pin 14 (A3) \u8594? 74LS08 pin 2 (1B)\par}
+{\pard\li360\fi-180 10.\tab Wire the signal net (1 wire).\par}
+{\pard\li720\fi-180 \u8211?\tab [111] 74LS32 pin 9 (3A) \u8594? 74LS08 pin 6 (2Y)\par}
+{\pard\li360\fi-180 11.\tab Wire the signal net (2 wires).\par}
+{\pard\li720\fi-180 \u8211?\tab [32] 74LS283 pin 1 (S2) \u8594? 74LS08 pin 10 (3B)\par}
+{\pard\li720\fi-180 \u8211?\tab [54] 74LS283 pin 1 (S2) \u8594? 74LS283 pin 14 (A3)\par}
+{\pard\li360\fi-180 12.\tab Wire the signal net (2 wires).\par}
+{\pard\li720\fi-180 \u8211?\tab [22] 74LS283 pin 6 (B1) \u8594? 74LS283 pin 2 (B2)\par}
+{\pard\li720\fi-180 \u8211?\tab [27] 74LS283 pin 2 (B2) \u8594? 74LS32 pin 8 (3Y)\par}
+{\pard\li360\fi-180 13.\tab Wire the signal net (2 wires).\par}
+{\pard\li720\fi-180 \u8211?\tab [31] 74LS283 pin 4 (S1) \u8594? 74LS283 pin 3 (A2)\par}
+{\pard\li720\fi-180 \u8211?\tab [53] 74LS283 pin 4 (S1) \u8594? 74LS32 pin 12 (4A)\par}
+{\pard\li360\fi-180 14.\tab Wire the signal net (2 wires).\par}
+{\pard\li720\fi-180 \u8211?\tab [48] 74LS283 pin 1 (S2) \u8594? 74LS08 pin 13 (4B)\par}
+{\pard\li720\fi-180 \u8211?\tab [56] 74LS08 pin 13 (4B) \u8594? 74LS283 pin 14 (A3)\par}
+{\pard\li360\fi-180 15.\tab Wire the signal net (2 wires).\par}
+{\pard\li720\fi-180 \u8211?\tab [22] 74LS283 pin 6 (B1) \u8594? 74LS283 pin 2 (B2)\par}
+{\pard\li720\fi-180 \u8211?\tab [30] 74LS283 pin 2 (B2) \u8594? 74LS32 pin 3 (1Y)\par}
+{\pard\li360\fi-180 16.\tab Wire the signal net (2 wires).\par}
+{\pard\li720\fi-180 \u8211?\tab [60] 74LS283 pin 4 (S1) \u8594? 74LS32 pin 4 (2A)\par}
+{\pard\li720\fi-180 \u8211?\tab [40] 74LS32 pin 4 (2A) \u8594? 74LS283 pin 3 (A2)\par}
+{\pard\li360\fi-180 17.\tab Wire the signal net (2 wires).\par}
+{\pard\li720\fi-180 \u8211?\tab [67] DIP switch (8-position) pin 12 (5B) \u8594? 74LS32 pin 13 (4B)\par}
+{\pard\li720\fi-180 \u8211?\tab [73] 74LS32 pin 13 (4B) \u8594? 74LS283 pin 5 (A1)\par}
+{\pard\li360\fi-180 18.\tab Wire the signal net (1 wire).\par}
+{\pard\li720\fi-180 \u8211?\tab [75] DIP switch (8-position) pin 9 (8B) \u8594? 74LS47 pin 7 (A)\par}
+{\pard\li360\fi-180 19.\tab Wire the signal net (2 wires).\par}
+{\pard\li720\fi-180 \u8211?\tab [34] 74LS283 pin 13 (S3) \u8594? 74LS32 pin 10 (3B)\par}
+{\pard\li720\fi-180 \u8211?\tab [42] 74LS32 pin 10 (3B) \u8594? 74LS283 pin 12 (A4)\par}
+{\pard\li360\fi-180 20.\tab Wire the signal net (2 wires).\par}
+{\pard\li720\fi-180 \u8211?\tab [106] 74LS283 pin 10 (S4) \u8594? 74LS08 pin 5 (2B)\par}
+{\pard\li720\fi-180 \u8211?\tab [98] 74LS08 pin 5 (2B) \u8594? 74LS283 pin 14 (A3)\par}
+{\pard\li360\fi-180 21.\tab Wire the signal net (1 wire).\par}
+{\pard\li720\fi-180 \u8211?\tab [110] 74LS32 pin 11 (4Y) \u8594? 74LS08 pin 9 (3A)\par}
+{\pard\li360\fi-180 22.\tab Wire the signal net (1 wire).\par}
+{\pard\li720\fi-180 \u8211?\tab [115] 74LS32 pin 6 (2Y) \u8594? 74LS08 pin 12 (4A)\par}
+{\pard\li360\fi-180 23.\tab Wire the signal net (1 wire).\par}
+{\pard\li720\fi-180 \u8211?\tab [116] 74LS32 pin 9 (3A) \u8594? 74LS08 pin 11 (4Y)\par}
+{\pard\li360\fi-180 24.\tab Wire the signal net (1 wire).\par}
+{\pard\li720\fi-180 \u8211?\tab [114] 74LS32 pin 1 (1A) \u8594? 74LS08 pin 8 (3Y)\par}
+{\pard\li360\fi-180 25.\tab Wire the signal net (2 wires).\par}
+{\pard\li720\fi-180 \u8211?\tab [34] 74LS283 pin 13 (S3) \u8594? 74LS283 pin 12 (A4)\par}
+{\pard\li720\fi-180 \u8211?\tab [60] 74LS283 pin 13 (S3) \u8594? 74LS32 pin 2 (1B)\par}
+{\pard\li360\fi-180 26.\tab Wire the signal net (2 wires).\par}
+{\pard\li720\fi-180 \u8211?\tab [99] 74LS283 pin 10 (S4) \u8594? 74LS283 pin 3 (A2)\par}
+{\pard\li720\fi-180 \u8211?\tab [104] 74LS283 pin 10 (S4) \u8594? 74LS32 pin 4 (2A)\par}
+{\pard\li360\fi-180 27.\tab Wire the signal net (2 wires).\par}
+{\pard\li720\fi-180 \u8211?\tab [59] 74LS283 pin 13 (S3) \u8594? 74LS32 pin 10 (3B)\par}
+{\pard\li720\fi-180 \u8211?\tab [33] 74LS32 pin 10 (3B) \u8594? 74LS283 pin 12 (A4)\par}
+{\pard\li360\fi-180 28.\tab Wire the signal net (2 wires).\par}
+{\pard\li720\fi-180 \u8211?\tab [103] 74LS283 pin 10 (S4) \u8594? 74LS283 pin 5 (A1)\par}
+{\pard\li720\fi-180 \u8211?\tab [97] 74LS283 pin 5 (A1) \u8594? 74LS32 pin 5 (2B)\par}
+{\pard\li360\fi-180 29.\tab Wire the signal net (2 wires).\par}
+{\pard\li720\fi-180 \u8211?\tab [71] DIP switch (8-position) pin 11 (6B) \u8594? 74LS283 pin 5 (A1)\par}
+{\pard\li720\fi-180 \u8211?\tab [64] 74LS283 pin 5 (A1) \u8594? 74LS32 pin 5 (2B)\par}
+{\pard\li360\fi-180 30.\tab Wire the signal net (2 wires).\par}
+{\pard\li720\fi-180 \u8211?\tab [68] DIP switch (8-position) pin 10 (7B) \u8594? 74LS32 pin 13 (4B)\par}
+{\pard\li720\fi-180 \u8211?\tab [74] 74LS32 pin 13 (4B) \u8594? 74LS283 pin 5 (A1)\par}
+{\pard\li360\fi-180 31.\tab Wire the signal net (1 wire).\par}
+{\pard\li720\fi-180 \u8211?\tab [47] 74LS283 pin 1 (S2) \u8594? 74LS47 pin 2 (C)\par}
+{\pard\li360\fi-180 32.\tab Wire the signal net (2 wires).\par}
+{\pard\li720\fi-180 \u8211?\tab [22] 74LS283 pin 6 (B1) \u8594? 74LS283 pin 2 (B2)\par}
+{\pard\li720\fi-180 \u8211?\tab [25] 74LS283 pin 6 (B1) \u8594? 74LS32 pin 3 (1Y)\par}
+{\pard\li360\fi-180 33.\tab Wire the signal net (2 wires).\par}
+{\pard\li720\fi-180 \u8211?\tab [38] 74LS283 pin 4 (S1) \u8594? 74LS32 pin 12 (4A)\par}
+{\pard\li720\fi-180 \u8211?\tab [39] 74LS32 pin 12 (4A) \u8594? 74LS283 pin 3 (A2)\par}
+{\pard\li360\fi-180 34.\tab Wire the signal net (1 wire).\par}
+{\pard\li720\fi-180 \u8211?\tab [44] 74LS283 pin 4 (S1) \u8594? 74LS47 pin 1 (B)\par}
+{\pard\li360\fi-180 35.\tab Wire the signal net (2 wires).\par}
+{\pard\li720\fi-180 \u8211?\tab [51] 74LS283 pin 1 (S2) \u8594? 74LS283 pin 14 (A3)\par}
+{\pard\li720\fi-180 \u8211?\tab [49] 74LS283 pin 14 (A3) \u8594? 74LS08 pin 2 (1B)\par}
+{\pard\li360\fi-180 36.\tab Wire the signal net (1 wire).\par}
+{\pard\li720\fi-180 \u8211?\tab [109] 74LS32 pin 1 (1A) \u8594? 74LS08 pin 3 (1Y)\par}
+{\pard\li360\fi-180 37.\tab Wire the signal net (2 wires).\par}
+{\pard\li720\fi-180 \u8211?\tab [46] 74LS283 pin 13 (S3) \u8594? 74LS283 pin 12 (A4)\par}
+{\pard\li720\fi-180 \u8211?\tab [37] 74LS283 pin 12 (A4) \u8594? 74LS32 pin 2 (1B)\par}
+{\pard\li360\fi-180 38.\tab Wire the signal net (2 wires).\par}
+{\pard\li720\fi-180 \u8211?\tab [22] 74LS283 pin 6 (B1) \u8594? 74LS283 pin 2 (B2)\par}
+{\pard\li720\fi-180 \u8211?\tab [28] 74LS283 pin 6 (B1) \u8594? 74LS32 pin 8 (3Y)\par}
+{\pard\li360\fi-180 39.\tab Wire the signal net (1 wire).\par}
+{\pard\li720\fi-180 \u8211?\tab [107] 74LS32 pin 6 (2Y) \u8594? 74LS08 pin 4 (2A)\par}
+{\pard\li360\fi-180 40.\tab Wire the signal net (1 wire).\par}
+{\pard\li720\fi-180 \u8211?\tab [113] 74LS32 pin 11 (4Y) \u8594? 74LS08 pin 1 (1A)\par}
+{\pard\li360\fi-180 41.\tab Wire the signal net (2 wires).\par}
+{\pard\li720\fi-180 \u8211?\tab [22] 74LS283 pin 6 (B1) \u8594? 74LS283 pin 2 (B2)\par}
+{\pard\li720\fi-180 \u8211?\tab [24] 74LS283 pin 2 (B2) \u8594? 74LS08 pin 6 (2Y)\par}
+{\pard\li360\fi-180 42.\tab Wire the signal net (2 wires).\par}
+{\pard\li720\fi-180 \u8211?\tab [32] 74LS283 pin 1 (S2) \u8594? 74LS08 pin 10 (3B)\par}
+{\pard\li720\fi-180 \u8211?\tab [57] 74LS08 pin 10 (3B) \u8594? 74LS283 pin 14 (A3)\par}
+{\pard\li360\fi-180 43.\tab Wire the signal net (2 wires).\par}
+{\pard\li720\fi-180 \u8211?\tab [52] 74LS283 pin 4 (S1) \u8594? 74LS32 pin 9 (3A)\par}
+{\pard\li720\fi-180 \u8211?\tab [58] 74LS32 pin 9 (3A) \u8594? 74LS283 pin 3 (A2)\par}
+{\pard\li360\fi-180 44.\tab Wire the signal net (1 wire).\par}
+{\pard\li720\fi-180 \u8211?\tab [61] 74LS283 pin 13 (S3) \u8594? 74LS47 pin 6 (D)\par}
+{\pard\li360\fi-180 45.\tab Wire the signal net (1 wire).\par}
+{\pard\li720\fi-180 \u8211?\tab [102] 74LS283 pin 10 (S4) \u8594? 74LS47 pin 7 (A)\par}
+{\pard\li360\fi-180 46.\tab Wire the signal net (2 wires).\par}
+{\pard\li720\fi-180 \u8211?\tab [45] 74LS283 pin 13 (S3) \u8594? 74LS32 pin 13 (4B)\par}
+{\pard\li720\fi-180 \u8211?\tab [55] 74LS32 pin 13 (4B) \u8594? 74LS283 pin 12 (A4)\par}
+{\pard\li360\fi-180 47.\tab Wire the signal net (1 wire).\par}
+{\pard\li720\fi-180 \u8211?\tab [112] 74LS32 pin 12 (4A) \u8594? 74LS08 pin 8 (3Y)\par}
+{\pard\li360\fi-180 48.\tab Wire the signal net (2 wires).\par}
+{\pard\li720\fi-180 \u8211?\tab [22] 74LS283 pin 6 (B1) \u8594? 74LS283 pin 2 (B2)\par}
+{\pard\li720\fi-180 \u8211?\tab [29] 74LS283 pin 6 (B1) \u8594? 74LS32 pin 11 (4Y)\par}
+{\pard\li360\fi-180 49.\tab Wire the signal net (2 wires).\par}
+{\pard\li720\fi-180 \u8211?\tab [101] 74LS283 pin 10 (S4) \u8594? 74LS283 pin 5 (A1)\par}
+{\pard\li720\fi-180 \u8211?\tab [100] 74LS283 pin 10 (S4) \u8594? 74LS32 pin 10 (3B)\par}
+{\pard\li360\fi-180 50.\tab Wire the signal net (1 wire).\par}
+{\pard\li720\fi-180 \u8211?\tab [108] 74LS32 pin 8 (3Y) \u8594? 74LS08 pin 9 (3A)\par}
+{\pard\li360\fi-180 51.\tab Wire the signal net (1 wire).\par}
+{\pard\li720\fi-180 \u8211?\tab [105] 74LS283 pin 10 (S4) \u8594? 74LS47 pin 1 (B)\par}
+{\pard\li360\fi-180 52.\tab Wire the signal net (1 wire).\par}
+{\pard\li720\fi-180 \u8211?\tab [96] 74LS283 pin 10 (S4) \u8594? 74LS47 pin 7 (A)\par}
+{\pard\li360\fi-180 53.\tab Wire the signal net (1 wire).\par}
+{\pard\li720\fi-180 \u8211?\tab [40] 74LS283 pin 4 (S1) \u8594? 74LS47 pin 1 (B)\par}
+{\pard\li360\fi-180 54.\tab Wire the signal net (1 wire).\par}
+{\pard\li720\fi-180 \u8211?\tab [43] 74LS283 pin 1 (S2) \u8594? 74LS47 pin 2 (C)\par}
+{\pard\li360\fi-180 55.\tab Wire the signal net (1 wire).\par}
+{\pard\li720\fi-180 \u8211?\tab [51] 74LS283 pin 13 (S3) \u8594? 74LS47 pin 6 (D)\par}
+{\pard\li360\fi-180 56.\tab Wire the signal net (1 wire).\par}
+{\pard\li720\fi-180 \u8211?\tab [93] 74LS47 pin 9 (e) \u8594? 7-segment display (common anode) pin 1 (e)\par}
+{\pard\li360\fi-180 57.\tab Wire the signal net (1 wire).\par}
+{\pard\li720\fi-180 \u8211?\tab [80] 74LS47 pin 10 (d) \u8594? 7-segment display (common anode) pin 2 (d)\par}
+{\pard\li360\fi-180 58.\tab Wire the signal net (1 wire).\par}
+{\pard\li720\fi-180 \u8211?\tab [92] 74LS47 pin 11 (c) \u8594? 7-segment display (common anode) pin 4 (c)\par}
+{\pard\li360\fi-180 59.\tab Wire the signal net (1 wire).\par}
+{\pard\li720\fi-180 \u8211?\tab [82] 74LS47 pin 9 (e) \u8594? 7-segment display (common anode) pin 1 (e)\par}
+{\pard\li360\fi-180 60.\tab Wire the signal net (1 wire).\par}
+{\pard\li720\fi-180 \u8211?\tab [86] 74LS47 pin 10 (d) \u8594? 7-segment display (common anode) pin 2 (d)\par}
+{\pard\li360\fi-180 61.\tab Wire the signal net (1 wire).\par}
+{\pard\li720\fi-180 \u8211?\tab [95] 74LS47 pin 11 (c) \u8594? 7-segment display (common anode) pin 4 (c)\par}
+{\pard\li360\fi-180 62.\tab Wire the signal net (1 wire).\par}
+{\pard\li720\fi-180 \u8211?\tab [76] 74LS47 pin 9 (e) \u8594? 7-segment display (common anode) pin 1 (e)\par}
+{\pard\li360\fi-180 63.\tab Wire the signal net (1 wire).\par}
+{\pard\li720\fi-180 \u8211?\tab [86] 74LS47 pin 10 (d) \u8594? 7-segment display (common anode) pin 2 (d)\par}
+{\pard\li360\fi-180 64.\tab Wire the signal net (1 wire).\par}
+{\pard\li720\fi-180 \u8211?\tab [89] 74LS47 pin 11 (c) \u8594? 7-segment display (common anode) pin 4 (c)\par}
+{\pard\li360\fi-180 65.\tab Wire the signal net (1 wire).\par}
+{\pard\li720\fi-180 \u8211?\tab [88] 74LS47 pin 15 (f) \u8594? 7-segment display (common anode) pin 9 (f)\par}
+{\pard\li360\fi-180 66.\tab Wire the signal net (1 wire).\par}
+{\pard\li720\fi-180 \u8211?\tab [94] 74LS47 pin 14 (g) \u8594? 7-segment display (common anode) pin 10 (g)\par}
+{\pard\li360\fi-180 67.\tab Wire the signal net (1 wire).\par}
+{\pard\li720\fi-180 \u8211?\tab [84] 74LS47 pin 13 (a) \u8594? 7-segment display (common anode) pin 7 (a)\par}
+{\pard\li360\fi-180 68.\tab Wire the signal net (1 wire).\par}
+{\pard\li720\fi-180 \u8211?\tab [87] 74LS47 pin 12 (b) \u8594? 7-segment display (common anode) pin 6 (b)\par}
+{\pard\li360\fi-180 69.\tab Wire the signal net (1 wire).\par}
+{\pard\li720\fi-180 \u8211?\tab [90] 74LS47 pin 15 (f) \u8594? 7-segment display (common anode) pin 9 (f)\par}
+{\pard\li360\fi-180 70.\tab Wire the signal net (1 wire).\par}
+{\pard\li720\fi-180 \u8211?\tab [81] 74LS47 pin 14 (g) \u8594? 7-segment display (common anode) pin 10 (g)\par}
+{\pard\li360\fi-180 71.\tab Wire the signal net (1 wire).\par}
+{\pard\li720\fi-180 \u8211?\tab [85] 74LS47 pin 13 (a) \u8594? 7-segment display (common anode) pin 7 (a)\par}
+{\pard\li360\fi-180 72.\tab Wire the signal net (1 wire).\par}
+{\pard\li720\fi-180 \u8211?\tab [91] 74LS47 pin 12 (b) \u8594? 7-segment display (common anode) pin 6 (b)\par}
+{\pard\li360\fi-180 73.\tab Wire the signal net (1 wire).\par}
+{\pard\li720\fi-180 \u8211?\tab [83] 74LS47 pin 15 (f) \u8594? 7-segment display (common anode) pin 9 (f)\par}
+{\pard\li360\fi-180 74.\tab Wire the signal net (1 wire).\par}
+{\pard\li720\fi-180 \u8211?\tab [77] 74LS47 pin 14 (g) \u8594? 7-segment display (common anode) pin 10 (g)\par}
+{\pard\li360\fi-180 75.\tab Wire the signal net (1 wire).\par}
+{\pard\li720\fi-180 \u8211?\tab [78] 74LS47 pin 13 (a) \u8594? 7-segment display (common anode) pin 7 (a)\par}
+{\pard\li360\fi-180 76.\tab Wire the signal net (1 wire).\par}
+{\pard\li720\fi-180 \u8211?\tab [79] 74LS47 pin 12 (b) \u8594? 7-segment display (common anode) pin 6 (b)\par}
+}
