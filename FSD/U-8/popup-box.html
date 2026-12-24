@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        // 1.Alert
+        function abc(){
+            alert("Alert!")
+        }
+
+        // 2. Confirm
+        function xyz(){
+            res = confirm("Do You Want to Continue?")
+            if(res==true){document.write("User Want to Continue!")}
+            else{
+                document.write("User Doesn't Want to Continue!")
+                return false
+            }
+        } 
+
+        // 3. Prompt
+        function pro(){
+            var res = prompt("Name :","John")
+            document.write("You Entered : "+res)
+        }
+    </script>
+</head>
+<body>
+    <input type="button" value="Launch Alert!" onclick="abc()"/>
+    <input type="button" value="Confirm" onclick="xyz()">
+    <input type="button" value="Prompt" onclick="pro()">
+</body>
+</html>
