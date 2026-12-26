@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <p>Hello</p>
+    <p>EveryOne!</p>
+    <p>Bye</p>
+
+    <h6 class="c1">Header 1</h6>
+    <h6>Header 2</h6>
+    <h6>Header 3</h6>
+    <h6 class="c1">Header 4</h6>
+    <h6>Header 5</h6>
+    <h6>Header 6</h6>
+
+    <script>
+        document.querySelector("p").style.color="red";
+
+        let x = document.querySelectorAll('p');
+        x[1].style.color='blue'
+
+        let y = document.querySelectorAll('h6');
+        for(i=0; i<y.length; i++){
+            y[i].style.color="red"
+        }
+
+        let a = document.getElementsByClassName("c1");
+        for(i=0; i<a.length; i++){
+            a[i].style.color="blue"
+        }
+    </script>
+</body>
+</html>

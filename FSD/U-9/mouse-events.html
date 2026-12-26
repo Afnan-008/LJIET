@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2 onclick="alert(this.innerHTML)">Hello!</h2>
+    <button onclick="alert('clicked')">Click</button>
+    
+    <br><br>
+    <div onmousedown="mdown(this)" onmouseup="mup(this)">
+        Hold Here a little and then release the mouse 
+    </div>
+    <script>
+        function mdown(e){
+            e.style.backgroundColor = "yellow"
+            e.innerHTML="Mouse Down"
+        }
+        function mup(e){
+            e.style.backgroundColor = "red"
+            e.innerHTML="Mouse Up"
+        }
+    </script>
+
+    <br><br>
+    <div onmouseover="mdowne(this)" onmouseout="mupe(this)">
+        Mouse Over and Mouse Out 
+    </div>
+    <script>
+        function mdowne(e){
+            e.style.backgroundColor = "yellow"
+            e.innerHTML="Mouse Down"
+        }
+        function mupe(e){
+            e.style.backgroundColor = "white"
+            e.innerHTML="Mouse Over and Mouse Out "
+        }
+    </script>
+</body>
+</html>
