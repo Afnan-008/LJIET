@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        // Method 1
+        function fun(){
+            var name = document.f1.t1.value
+            if (name==""){
+                alert("Name Required")
+            }
+            else{
+                alert("Your name is "+name)
+            }
+        }
+
+        // Method 2
+        function fun1(){
+            var name = document.forms["f2"]["t2"].value
+            if (name==""){
+                alert("Name Required")
+            }
+            else{
+                alert("Your name is "+name)
+            }
+        }
+        
+        // Method 3
+        function fun2(){
+            var name = document.getElementById("i3").value
+            if (name==""){
+                alert("Name Required")
+            }
+            else{
+                alert("Your name is "+name)
+            }
+        }
+    </script>
+</head>
+<body>
+    <form action="#" onsubmit="return fun()" name="f1">
+        <p>Method 1</p>
+        <input type="text" name="t1" id="i1">
+        <input type="submit">
+    </form>
+
+    <form action="#" onsubmit="return fun1()" name="f2">
+        <p>Method 2</p>
+        <input type="text" name="t2" id="i2">
+        <input type="submit">
+    </form>
+
+    <form action="#" onsubmit="return fun2()" name="f3">
+        <p>Method 3</p>
+        <input type="text" name="t3" id="i3">
+        <input type="submit">
+    </form>
+</body>
+</html>
