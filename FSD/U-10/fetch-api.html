@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random Image Generator</title>
+    <script>
+        function getRandomImage() {
+            fetch("https://picsum.photos/500?random=" + Math.random())
+                .then(response => {
+                    document.getElementById("randomImg").setAttribute("src", response.url);
+                    console.log("Status :", response.status);
+                })
+                .catch(error => {
+                    console.log("Error:", error);
+                });
+        }
+    </script>
+</head>
+<body>
+    <h2>Random Image</h2>
+    <button onclick="getRandomImage()">Get Random Image</button>
+    <br><br>
+    <img width="500" height="500" id="randomImg" alt="Random photo">
+</body>
+</html>

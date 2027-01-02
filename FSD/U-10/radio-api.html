@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Random Radio & Audio</title>
+    <script>
+        function getSound() {
+            const host = "https://" + "de1.api" + ".radio-browser.info";
+            const path = "/json/stations/bytag/lofi";
+            const params = "?limit=25&hidebroken=true";
+
+            fetch(host + path + params)
+                .then(response => response.json())
+                .then(stations => {
+                    const randomIndex = Math.floor(Math.random() * stations.length);
+                    const station = stations[randomIndex];
+
+                    document.getElementById("title").innerText = station.name + " (" + station.country + ")";
+                    const player = document.getElementById("audioPlayer");
+                    player.src = station.url_resolved;
+                    player.play();
+                })
+                .catch(error => console.log("Error:", error));
+        }
+    </script>
+</head>
+<body>
+    <h2>Random Lofi Radio</h2>
+    <button onclick="getSound()">Play Random Station</button>
+    <p id="title"></p>
+    <audio id="audioPlayer" controls></audio>
+</body>
+</html>
